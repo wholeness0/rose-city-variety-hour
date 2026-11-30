@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Rose City Variety Hour — Color Palette & Bare-Bones Layout
+   ========================================================================== */
+
+/* :root defines global CSS variables reusable across the stylesheet via var() */
+:root {
+  /* Stage & Velvet Dark Base */
+  --bg-stage: #141115;       /* Main page background */
+  --bg-card: #1f1a22;        /* Surface color for boxes & cards */
+  --bg-banner: #23181d;      /* Muted rose-plum panel for sign-up section */
+
+  /* Rose City Pink Palette (inspired by Madame Caroline Testout & Big Pink) */
+  --border-blush: #edd0d4;   /* Pale outer-petal silvery blush for box borders */
+  --accent-amber: #e598a6;   /* Soft satin rose pink for uppercase block headings */
+  --accent-rose: #c46d7e;    /* Deeper dusty tea-rose for sign-up box & buttons */
+  --accent-rose-hover: #d47f90;
+
+  /* Typography & Dividers */
+  --text-main: #f5f0eb;      /* Primary text color */
+  --text-muted: #9e9499;     /* Secondary text for placeholders */
+  --border-subtle: #382f3c;  /* Section divider line */
+}
+
+/* Universal reset: removes default browser spacing and includes padding in width */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-stage);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  padding-bottom: 4rem;
+}
+
+/* Centers content and caps maximum width at 960px */
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header & Navigation (sticky keeps header pinned at top during scroll) */
+.site-header {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem 0;
+  background-color: var(--bg-stage);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Flexbox aligns title on left and navigation links on right */
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-title {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.site-nav a:hover {
+  color: var(--accent-amber);
+}
+
+.site-nav .nav-cta {
+  background-color: #7d3c4a;
+  color: var(--text-main);
+  border: 1px solid var(--accent-rose);
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.site-nav .nav-cta:hover {
+  background-color: #96495a;
+  color: #ffffff;
+}
+
+/* Page Sections */
+.hero-section {
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* clamp(min, preferred, max) scales heading smoothly across screen sizes */
+.hero-section h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+  color: var(--accent-amber);
+}
+
+.section {
+  padding: 2.75rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-heading {
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-amber);
+  margin-bottom: 1.25rem;
+}
+
+/* Placeholder Text Boxes */
+.placeholder-box {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-blush);
+  border-radius: 6px;
+  padding: 1.1rem 1.25rem;
+  color: var(--text-main);
+  font-size: 0.98rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.placeholder-box:hover {
+  border-color: #f7e1e4;
+}
+
+.placeholder-box:focus-within {
+  border-color: var(--accent-amber);
+  border-style: solid;
+  box-shadow: 0 0 0 2px rgba(229, 152, 166, 0.22);
+}
+
+/* Directly editable copy area inside each box */
+.editable-copy {
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  cursor: text;
+  min-height: 1.5em;
+  width: 100%;
+  flex-grow: 1;
+}
+
+.code-note {
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  user-select: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 0.35rem;
+}
+
+.placeholder-box--short {
+  min-height: 3.5rem;
+}
+
+.placeholder-box--medium {
+  min-height: 11rem;
+}
+
+.placeholder-box--large {
+  min-height: 14rem;
+}
+
+/* Clean preview mode (toggled via bottom bar) */
+body.hide-hints .code-note {
+  display: none;
+}
+
+body.hide-hints .placeholder-box {
+  border-style: solid;
+  border-color: var(--border-blush);
+}
+
+/* CSS Grid Layouts */
+.logistics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.info-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .info-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Performer Sign-Up Banner */
+.signup-banner {
+  background-color: var(--bg-banner);
+  border: 1px solid var(--accent-rose);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 2.5rem 0;
+}
+
+.signup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.signup-content .placeholder-box {
+  width: 100%;
+}
+
+.btn-signup {
+  display: inline-block;
+  background-color: var(--accent-rose);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.btn-signup:hover {
+  background-color: var(--accent-rose-hover);
+}
+
+/* Media Placeholders (Video & Photos) */
+.video-slot {
+  margin-bottom: 1.25rem;
+}
+
+.media-placeholder {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-blush);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  color: var(--text-main);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+}
+
+.media-placeholder--video {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.media-placeholder--photo {
+  aspect-ratio: 4 / 3;
+}
+
+/* Footer */
+.site-footer {
+  padding: 2.5rem 0 3.5rem;
+}
+
+/* Bottom-right live editor bar */
+.editor-bar {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: #1f1a22;
+  border: 1px solid var(--accent-amber);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-main);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  z-index: 100;
+}
+
+.editor-status {
+  color: var(--accent-amber);
+  font-weight: 600;
+}
+
+.editor-btn {
+  background-color: var(--bg-stage);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.editor-btn:hover {
+  border-color: var(--accent-amber);
+}
+
+.editor-btn--github {
+  background-color: var(--accent-rose);
+  border-color: var(--accent-rose);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.editor-btn--github:hover {
+  background-color: var(--accent-rose-hover);
+  border-color: var(--accent-rose-hover);
+}
+
+.editor-btn--github:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
