@@ -7,14 +7,30 @@ import subprocess
 from datetime import datetime
 
 PORT = 8000
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INDEX_PATH = os.path.join(BASE_DIR, "index.html")
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+ALLOWED_ORIGINS = {f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"}
+MAX_BODY_BYTES = 1_048_576  # 1 MB safety cap
 
 
-def apply_copy_updates(updates):
-    if not isinstance(updates, dict):
+def resolve_page_path(page_rel):
+    rel = (page_rel or "index.html").strip().lstrip("/\\")
+    if not rel:
+        rel = "index.html"
+    full_path = os.path.abspath(os.path.join(BASE_DIR, rel))
+    # Ensure target file stays inside project directory and is an HTML file
+    if os.path.commonpath([BASE_DIR, full_path]) != BASE_DIR:
+        raise ValueError("Invalid page path")
+    if not full_path.lower().endswith(".html") or not os.path.isfile(full_path):
+        raise ValueError(f"Page not found: {rel}")
+    return full_path
+
+
+def apply_copy_updates(page_rel, updates):
+    if not isinstance(updates, dict) or not updates:
         return
-    with open(INDEX_PATH, "r", encoding="utf-8") as f:
+    target_path = resolve_page_path(page_rel)
+
+    with open(target_path, "r", encoding="utf-8") as f:
         content = f.read()
 
     for key, text in updates.items():
@@ -22,17 +38,17 @@ def apply_copy_updates(updates):
             continue
         escaped_text = html.escape(text, quote=False)
         pattern = re.compile(
-            r'(<div\s+class="editable-copy"[^>]*\bdata-key="'
+            r'(<(div|span)\s+class="editable-copy[^"]*"[^>]*\bdata-key="'
             + re.escape(key)
-            + r'"[^>]*>)(.*?)(</div>)',
+            + r'"[^>]*>)(.*?)(</\2>)',
             re.DOTALL,
         )
         content = pattern.sub(
-            lambda m: m.group(1) + escaped_text + m.group(3),
+            lambda m: m.group(1) + escaped_text + m.group(4),
             content,
         )
 
-    with open(INDEX_PATH, "w", encoding="utf-8") as f:
+    with open(target_path, "w", encoding="utf-8") as f:
         f.write(content)
 
 
@@ -53,16 +69,42 @@ class SiteHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _is_authorized_local_post(self):
+        origin = (self.headers.get("Origin") or "").strip()
+        if origin not in ALLOWED_ORIGINS:
+            return False, "Forbidden origin"
+        ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        if ctype != "application/json":
+            return False, "Content-Type must be application/json"
+        return True, ""
+
     def do_POST(self):
         if self.path not in ("/save", "/push-github"):
             self.send_error(404, "Not Found")
             return
 
+        ok, reason = self._is_authorized_local_post()
+        if not ok:
+            self._send_json(403, {"ok": False, "error": reason})
+            return
+
         try:
             length = int(self.headers.get("Content-Length", "0"))
+            if length < 0 or length > MAX_BODY_BYTES:
+                self._send_json(413, {"ok": False, "error": "Payload too large"})
+                return
+
             raw_body = self.rfile.read(length).decode("utf-8")
-            updates = json.loads(raw_body) if raw_body else {}
-            apply_copy_updates(updates)
+            payload = json.loads(raw_body) if raw_body else {}
+
+            if isinstance(payload, dict) and "updates" in payload:
+                page_rel = payload.get("page", "index.html")
+                updates = payload.get("updates", {})
+            else:
+                page_rel = "index.html"
+                updates = payload
+
+            apply_copy_updates(page_rel, updates)
 
             if self.path == "/save":
                 self._send_json(200, {"ok": True})
@@ -77,7 +119,7 @@ class SiteHandler(http.server.SimpleHTTPRequestHandler):
             if status_proc.stdout.strip():
                 stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
                 subprocess.run(
-                    ["git", "commit", "-m", f"Update website copy ({stamp})"],
+                    ["git", "commit", "-m", f"Update website ({stamp})"],
                     cwd=BASE_DIR,
                     check=True,
                     capture_output=True,

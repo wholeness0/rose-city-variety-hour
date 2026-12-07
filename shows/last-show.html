@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Last Show — Rose City Variety Hour</title>
+  <meta name="description" content="Recap, lineup, highlight video, and photos from the previous Rose City Variety Hour show in Portland, OR.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rose City Variety Hour">
+  <meta property="og:title" content="Last Show — Rose City Variety Hour">
+  <meta property="og:description" content="Recap, lineup, highlight video, and photos from the previous Rose City Variety Hour show in Portland, OR.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+</head>
+<body data-page="shows/last-show.html">
+
+  <div class="stage-backdrop" aria-hidden="true">
+    <div class="spotlight spotlight--rose"></div>
+    <div class="spotlight spotlight--plum"></div>
+    <div class="spotlight spotlight--warm"></div>
+  </div>
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-brand">Rose City Variety Hour</a>
+      <button type="button" class="nav-toggle" aria-expanded="false">Menu</button>
+      <nav class="site-nav">
+        <a href="../index.html">Home</a>
+        <a href="../shows.html" class="active">Shows</a>
+        <a href="../about.html">About</a>
+        <a href="../partners.html">Partners</a>
+        <a href="../support.html">Support</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../get-involved.html" class="nav-cta">Get Involved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-hero">
+      <span class="eyebrow">Archive &bull; Last Show &bull; <a class="inline-link" href="../shows.html">&larr; All Shows</a></span>
+      <h1><span class="editable-copy" data-key="show_title">Previous Show Title</span></h1>
+
+      <div class="hero-grid" style="margin-top: 1.5rem;">
+        <div class="vine-box" data-vine="true">
+          <h2 class="sub-heading">Show Recap &amp; Date</h2>
+          <div class="editable-copy" data-key="show_recap">Date &amp; venue recap notes placeholder.</div>
+        </div>
+
+        <div class="media-frame media-frame--flyer">
+          <span class="media-label">Archived Show Flyer</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">Lineup</h2>
+      <div class="vine-box" data-vine="true">
+        <div class="editable-copy" data-key="show_lineup">Performers, host, and crew credits from this show.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">Highlight Video &amp; Photos</h2>
+      <div class="media-frame media-frame--video" style="margin-bottom: 1.25rem;">
+        <span class="media-label">Show Recap Clip</span>
+      </div>
+      <div class="photo-scroller">
+        <div class="photo-slide media-frame media-frame--photo"><span class="media-label">Photo 1</span></div>
+        <div class="photo-slide media-frame media-frame--photo"><span class="media-label">Photo 2</span></div>
+        <div class="photo-slide media-frame media-frame--photo"><span class="media-label">Photo 3</span></div>
+        <div class="photo-slide media-frame media-frame--photo"><span class="media-label">Photo 4</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Rose City Variety Hour &bull; Portland, OR</span>
+        <a class="inline-link" href="../shows.html">&larr; Back to All Shows</a>
+        <button type="button" class="motion-toggle-btn" data-motion-toggle aria-pressed="false">Pause motion</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="editor-bar" class="editor-bar" hidden>
+    <span id="save-status" class="editor-status">Click any box to edit copy</span>
+    <button type="button" id="save-github-btn" class="editor-btn editor-btn--github">Save to GitHub</button>
+    <button type="button" id="toggle-hints-btn" class="editor-btn">Hide box notes</button>
+    <button type="button" id="toggle-motion-btn" class="editor-btn">Pause motion</button>
+  </div>
+</body>
+</html>

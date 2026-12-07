@@ -1,260 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Browser tab title and mobile screen scaling -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rose City Variety Hour</title>
-
-  <!-- Connects this HTML file to styles.css for colors and layout -->
+  <title>Rose City Variety Hour — Portland, OR</title>
+  <meta name="description" content="A monthly community variety show in Portland, Oregon bringing newcomers and veteran performers together on one stage at Alberta Abbey.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rose City Variety Hour">
+  <meta property="og:title" content="Rose City Variety Hour — Portland, OR">
+  <meta property="og:description" content="A monthly community variety show in Portland, Oregon bringing newcomers and veteran performers together on one stage at Alberta Abbey.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
-<body>
+<body data-page="index.html">
 
-  <!-- Top bar: stays pinned at the top of the screen while scrolling -->
+  <!-- Ambient roaming stage spotlights and falling rose petals -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <div class="spotlight spotlight--rose"></div>
+    <div class="spotlight spotlight--plum"></div>
+    <div class="spotlight spotlight--warm"></div>
+  </div>
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Shared top navigation -->
   <header class="site-header">
     <div class="container header-inner">
-      <span class="site-title">Rose City Variety Hour</span>
-
-      <!-- Menu links jump down to matching section IDs on the page -->
+      <a href="index.html" class="site-brand">Rose City Variety Hour</a>
+      <button type="button" class="nav-toggle" aria-expanded="false">Menu</button>
       <nav class="site-nav">
-        <a href="#event-info">Event Info</a>
-        <a href="#media">Photos &amp; Video</a>
-        <a href="#performer-signup" class="nav-cta">Performer Sign-Up</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="shows.html">Shows</a>
+        <a href="about.html">About</a>
+        <a href="partners.html">Partners</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html">Contact</a>
+        <a href="get-involved.html" class="nav-cta">Get Involved</a>
       </nav>
     </div>
   </header>
 
-  <!-- Main wrapper: centers everything on the page -->
   <main class="container">
 
-    <!-- Top title section and 3-box quick info row -->
-    <section class="hero-section">
-      <h1>Rose City Variety Hour</h1>
+    <!-- Top Hero: Promo Video + Show #1 Flyer & Logistics -->
+    <section class="page-hero">
+      <span class="eyebrow">Portland, Oregon &bull; Monthly Live Show</span>
+      <h1>Rose City <span class="accent-word">Variety Hour</span></h1>
 
-      <div class="placeholder-box placeholder-box--short">
-        <div class="editable-copy" contenteditable="true" spellcheck="true" data-key="tagline">Tagline / subtitle</div>
-        <span class="code-note">Short text box under main title</span>
+      <div class="vine-box" data-vine="true" style="margin-bottom: 1.5rem;">
+        <div class="editable-copy" data-key="tagline">One-sentence thesis / tagline (TBD)</div>
+        <span class="box-note">Tagline slot under main title</span>
       </div>
 
-      <!-- 3 boxes side-by-side on desktop; stacks vertically on phones -->
-      <div class="logistics-grid">
-        <div class="placeholder-box">
-          <div class="editable-copy" contenteditable="true" spellcheck="true" data-key="date_time">Date &amp; time</div>
-          <span class="code-note">Info box 1 (3-column row)</span>
+      <div class="hero-grid">
+        <div>
+          <!-- 30-45s Promo Video Slot at top of site -->
+          <div class="media-frame media-frame--video">
+            <span class="media-label">Promo Video (30–45s)</span>
+            <span>Replace with embedded &lt;video&gt; or YouTube/Vimeo &lt;iframe&gt;</span>
+          </div>
+
+          <div class="grid-3" style="margin-top: 1.25rem;">
+            <div class="vine-box">
+              <div class="editable-copy" data-key="next_date">Next Show Date &amp; Time</div>
+              <span class="box-note">Doors / showtime</span>
+            </div>
+            <div class="vine-box">
+              <div class="editable-copy" data-key="venue">Alberta Abbey
+126 NE Alberta St, Portland</div>
+              <span class="box-note"><a class="inline-link" href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer">albertaabbey.org &rarr;</a></span>
+            </div>
+            <div class="vine-box">
+              <div class="editable-copy" data-key="tickets">Ticket Pricing (TBD with venue)
+Family Friendly</div>
+              <span class="box-note">Pricing &amp; age policy</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a href="shows/next-show.html" class="btn btn--primary">Next Show &amp; Tickets &rarr;</a>
+            <a href="get-involved.html" class="btn btn--secondary">Perform or Volunteer</a>
+          </div>
         </div>
-        <div class="placeholder-box">
-          <div class="editable-copy" contenteditable="true" spellcheck="true" data-key="venue">Venue &amp; address</div>
-          <span class="code-note">Info box 2 (3-column row)</span>
+
+        <!-- Area for current show flyer image -->
+        <div class="media-frame media-frame--flyer">
+          <span class="media-label">Current Show Flyer</span>
+          <span>Drop upcoming show poster / flyer image here</span>
         </div>
-        <div class="placeholder-box">
-          <div class="editable-copy" contenteditable="true" spellcheck="true" data-key="tickets">Tickets &amp; age policy</div>
-          <span class="code-note">Info box 3 (3-column row)</span>
+      </div>
+    </section>
+
+    <!-- Shows Strip: Last Show, Next Show, Show After That -->
+    <section class="section">
+      <h2 class="section-heading">Shows</h2>
+      <div class="grid-3">
+        <article class="vine-box show-card" data-vine="true">
+          <span class="show-badge">Last Show</span>
+          <div class="media-frame media-frame--photo">
+            <span class="media-label">Flyer / Photo</span>
+          </div>
+          <h3><span class="editable-copy" data-key="last_show_title">Previous Show Title &amp; Date</span></h3>
+          <div class="card-actions">
+            <a href="shows/last-show.html" class="btn btn--secondary">View Recap &amp; Lineup &rarr;</a>
+          </div>
+        </article>
+
+        <article class="vine-box show-card" data-vine="true">
+          <span class="show-badge show-badge--next">Up Next</span>
+          <div class="media-frame media-frame--photo">
+            <span class="media-label">Flyer / Photo</span>
+          </div>
+          <h3><span class="editable-copy" data-key="next_show_title">Next Show Title &amp; Date</span></h3>
+          <div class="card-actions">
+            <a href="shows/next-show.html" class="btn btn--primary">Lineup &amp; Tickets &rarr;</a>
+          </div>
+        </article>
+
+        <article class="vine-box show-card" data-vine="true">
+          <span class="show-badge">Coming Soon</span>
+          <div class="media-frame media-frame--photo">
+            <span class="media-label">Flyer / Photo</span>
+          </div>
+          <h3><span class="editable-copy" data-key="upcoming_show_title">Following Show Title &amp; Date</span></h3>
+          <div class="card-actions">
+            <a href="shows/upcoming-show.html" class="btn btn--secondary">Show Details &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick About Preview (links to full About page) -->
+    <section class="section">
+      <h2 class="section-heading">About the Show</h2>
+      <div class="vine-box" data-vine="true">
+        <div class="editable-copy prose" data-key="home_about">Rose City Variety Hour is a monthly community show based in Portland, Oregon. The goal of this project is to bring together both new and veteran performers on one stage to try new material, gain confidence on stage, and build connections with fellow artists of all disciplines. Our show strives to represent a wide variety of performing arts and is proud to welcome the diversity of Portland's artist community. At the end of each performance, audience members have the opportunity to give written feedback, thoughts and feelings based on what they've seen.</div>
+        <div class="btn-row">
+          <a href="about.html" class="btn btn--secondary">Read Full Mission &amp; Values &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Event Info section: wide box on the left, narrower box on the right -->
-    <section id="event-info" class="section">
-      <h2 class="section-heading">Event Info</h2>
-
-      <div class="info-layout">
-        <div class="placeholder-box placeholder-box--large">
-          <div class="editable-copy" contenteditable="true" spellcheck="true" data-key="description">Main event description box</div>
-          <span class="code-note">Wide left column (two-thirds width)</span>
-        </div>
-        <div class="placeholder-box placeholder-box--medium">
-          <div class="editable-copy" contenteditable="true" spellcheck="true" data-key="lineup">Lineup &amp; host</div>
-          <span class="code-note">Narrow right column (one-third width)</span>
+    <!-- Scrolling Photo Strip (interim Jaja / PJF / Show #1 photos) -->
+    <section class="section">
+      <h2 class="section-heading">Photos</h2>
+      <div class="photo-scroller-wrap">
+        <div class="photo-scroller" aria-label="Scrolling event photo gallery">
+          <div class="photo-slide media-frame media-frame--photo">
+            <span class="media-label">Photo 1</span>
+            <span>Event photo slot</span>
+          </div>
+          <div class="photo-slide media-frame media-frame--photo">
+            <span class="media-label">Photo 2</span>
+            <span>Event photo slot</span>
+          </div>
+          <div class="photo-slide media-frame media-frame--photo">
+            <span class="media-label">Photo 3</span>
+            <span>Event photo slot</span>
+          </div>
+          <div class="photo-slide media-frame media-frame--photo">
+            <span class="media-label">Photo 4</span>
+            <span>Event photo slot</span>
+          </div>
+          <div class="photo-slide media-frame media-frame--photo">
+            <span class="media-label">Photo 5</span>
+            <span>Event photo slot</span>
+          </div>
+          <div class="photo-slide media-frame media-frame--photo">
+            <span class="media-label">Photo 6</span>
+            <span>Event photo slot</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Performer Sign-Up box: highlighted banner with button to Google Form -->
-    <section id="performer-signup" class="section signup-banner">
-      <div class="signup-content">
-        <h2 class="section-heading">Performer Sign-Up</h2>
-
-        <div class="placeholder-box placeholder-box--short">
-          <div class="editable-copy" contenteditable="true" spellcheck="true" data-key="signup_notes">Submission deadline &amp; guidelines</div>
-          <span class="code-note">Short notes box above sign-up button</span>
-        </div>
-
-        <!-- target="_blank" opens the Google Form in a new browser tab -->
-        <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLScm8N_ImVi7ALRIN3yXtw-agrKBb11kgQnuhWkMS20R-vbn1Q/viewform?usp=header"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-signup"
-        >
-          Artist Registration Form &rarr;
-        </a>
-      </div>
-    </section>
-
-    <!-- Photos & Videos section: large video frame on top, 4 photo frames below -->
-    <section id="media" class="section">
-      <h2 class="section-heading">Photos &amp; Videos</h2>
-
-      <!-- Widescreen video frame -->
-      <div class="video-slot">
-        <div class="media-placeholder media-placeholder--video">
-          <span>Video embed (16:9)</span>
-          <span class="code-note">Widescreen frame for a video clip or embed</span>
-        </div>
-      </div>
-
-      <!-- 4-column photo row -->
-      <div class="photo-grid">
-        <div class="media-placeholder media-placeholder--photo">
-          <span>Photo 1</span>
-          <span class="code-note">Photo frame</span>
-        </div>
-        <div class="media-placeholder media-placeholder--photo">
-          <span>Photo 2</span>
-          <span class="code-note">Photo frame</span>
-        </div>
-        <div class="media-placeholder media-placeholder--photo">
-          <span>Photo 3</span>
-          <span class="code-note">Photo frame</span>
-        </div>
-        <div class="media-placeholder media-placeholder--photo">
-          <span>Photo 4</span>
-          <span class="code-note">Photo frame</span>
+    <!-- Get Involved Banner -->
+    <section class="section">
+      <div class="vine-box vine-box--banner" data-vine="true">
+        <h2 class="section-heading">Perform or Volunteer</h2>
+        <div class="editable-copy" data-key="home_signup_blurb">Accepting monthly applications across all performing arts, plus volunteer ushers, stage hands, and stage managers.</div>
+        <div class="btn-row">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLScm8N_ImVi7ALRIN3yXtw-agrKBb11kgQnuhWkMS20R-vbn1Q/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+          >
+            Artist &amp; Volunteer Registration Form &rarr;
+          </a>
+          <a href="get-involved.html" class="btn btn--secondary">Performer &amp; Volunteer Info</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Bottom footer section -->
+  <!-- Shared Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="placeholder-box placeholder-box--short">
-        <div class="editable-copy" contenteditable="true" spellcheck="true" data-key="footer_contact">Contact &amp; socials</div>
-        <span class="code-note">Bottom footer box for email and social links</span>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Rose City Variety Hour</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Monthly community variety show in Portland, Oregon at
+            <a class="inline-link" href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer">Alberta Abbey</a>.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shows.html">Shows &amp; Archive</a></li>
+            <li><a href="about.html">About &amp; Mission</a></li>
+            <li><a href="partners.html">Community Partners</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Participate</h4>
+          <ul class="footer-links">
+            <li><a href="get-involved.html">Performers &amp; Volunteers</a></li>
+            <li><a href="support.html#donate">Donate</a></li>
+            <li><a href="support.html#feedback">Audience Feedback</a></li>
+            <li><a href="contact.html">Contact &amp; Collaborate</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Stay Connected</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html#socials">Instagram (link TBD)</a></li>
+            <li><a href="support.html#newsletter">Email List Signup</a></li>
+            <li><a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer">Venue: Alberta Abbey &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Rose City Variety Hour &bull; Portland, OR</span>
+        <span>Built for Portland performers, crew, and audiences</span>
+        <button type="button" class="motion-toggle-btn" data-motion-toggle aria-pressed="false">Pause motion</button>
       </div>
     </div>
   </footer>
 
-  <!-- Bottom-right editing status bar -->
-  <div class="editor-bar">
+  <!-- Localhost-only live editor bar (auto-hidden on public hosts) -->
+  <div id="editor-bar" class="editor-bar" hidden>
     <span id="save-status" class="editor-status">Click any box to edit copy</span>
     <button type="button" id="save-github-btn" class="editor-btn editor-btn--github">Save to GitHub</button>
     <button type="button" id="toggle-hints-btn" class="editor-btn">Hide box notes</button>
+    <button type="button" id="toggle-motion-btn" class="editor-btn">Pause motion</button>
   </div>
-
-  <!-- Live in-browser copy editing & auto-save script -->
-  <script>
-    (function () {
-      const STORAGE_KEY = "rcvh_saved_copy";
-      const PENDING_KEY = "rcvh_pending_local";
-      const fields = document.querySelectorAll(".editable-copy[data-key]");
-      const statusEl = document.getElementById("save-status");
-      const githubBtn = document.getElementById("save-github-btn");
-      const toggleBtn = document.getElementById("toggle-hints-btn");
-      let saveTimer = null;
-
-      // Restore browser-only edits if edited while local server was offline
-      try {
-        if (localStorage.getItem(PENDING_KEY) === "1") {
-          const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-          fields.forEach(function (el) {
-            const k = el.getAttribute("data-key");
-            if (typeof cached[k] === "string") {
-              el.innerText = cached[k];
-            }
-          });
-        }
-      } catch (err) {}
-
-      // Clicking anywhere in a placeholder box focuses the editable text inside
-      document.querySelectorAll(".placeholder-box").forEach(function (box) {
-        box.addEventListener("click", function (e) {
-          const copyEl = box.querySelector(".editable-copy");
-          if (copyEl && e.target !== copyEl) {
-            copyEl.focus();
-          }
-        });
-      });
-
-      function collectCopy() {
-        const data = {};
-        fields.forEach(function (el) {
-          data[el.getAttribute("data-key")] = el.innerText.replace(/\r\n/g, "\n").trimEnd();
-        });
-        return data;
-      }
-
-      function saveCopy() {
-        const data = collectCopy();
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (err) {}
-
-        fetch("/save", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data)
-        })
-          .then(function (res) {
-            if (res.ok) {
-              try { localStorage.setItem(PENDING_KEY, "0"); } catch (e) {}
-              statusEl.textContent = "Saved to index.html";
-            } else {
-              try { localStorage.setItem(PENDING_KEY, "1"); } catch (e) {}
-              statusEl.textContent = "Saved in browser";
-            }
-          })
-          .catch(function () {
-            try { localStorage.setItem(PENDING_KEY, "1"); } catch (e) {}
-            statusEl.textContent = "Saved in browser";
-          });
-      }
-
-      fields.forEach(function (el) {
-        el.addEventListener("input", function () {
-          statusEl.textContent = "Saving...";
-          clearTimeout(saveTimer);
-          saveTimer = setTimeout(saveCopy, 350);
-        });
-      });
-
-      toggleBtn.addEventListener("click", function () {
-        const hidden = document.body.classList.toggle("hide-hints");
-        toggleBtn.textContent = hidden ? "Show box notes" : "Hide box notes";
-      });
-
-      githubBtn.addEventListener("click", function () {
-        clearTimeout(saveTimer);
-        const data = collectCopy();
-        githubBtn.disabled = true;
-        statusEl.textContent = "Pushing to GitHub...";
-
-        fetch("/push-github", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data)
-        })
-          .then(function (res) {
-            return res.json().catch(function () { return { ok: false }; });
-          })
-          .then(function (result) {
-            githubBtn.disabled = false;
-            if (result && result.ok) {
-              try { localStorage.setItem(PENDING_KEY, "0"); } catch (e) {}
-              statusEl.textContent = result.message || "Saved to GitHub";
-            } else {
-              statusEl.textContent = (result && result.error) ? ("GitHub error: " + result.error) : "GitHub push failed";
-            }
-          })
-          .catch(function () {
-            githubBtn.disabled = false;
-            statusEl.textContent = "Start local server to push";
-          });
-      });
-    })();
-  </script>
-
 </body>
 </html>

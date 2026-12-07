@@ -1,348 +1,925 @@
 /* ==========================================================================
-   Rose City Variety Hour — Color Palette & Bare-Bones Layout
+   Rose City Variety Hour — Dark Plum & Bold Rose Stylesheet
    ========================================================================== */
 
-/* :root defines global CSS variables reusable across the stylesheet via var() */
 :root {
-  /* Stage & Velvet Dark Base */
-  --bg-stage: #141115;       /* Main page background */
-  --bg-card: #1f1a22;        /* Surface color for boxes & cards */
-  --bg-banner: #23181d;      /* Muted rose-plum panel for sign-up section */
+  /* Deep Dark Plum Base */
+  --bg-plum-deep: #130a1c;
+  --bg-plum: #190e24;
+  --bg-card: #221332;
+  --bg-card-elevated: #2b1840;
+  --bg-banner: #2f1430;
 
-  /* Rose City Pink Palette (inspired by Madame Caroline Testout & Big Pink) */
-  --border-blush: #edd0d4;   /* Pale outer-petal silvery blush for box borders */
-  --accent-amber: #e598a6;   /* Soft satin rose pink for uppercase block headings */
-  --accent-rose: #c46d7e;    /* Deeper dusty tea-rose for sign-up box & buttons */
-  --accent-rose-hover: #d47f90;
+  /* Bold Rose City Pinks */
+  --rose-primary: #e8386a;
+  --rose-bright: #ff4f87;
+  --rose-soft: #ff8fb1;
+  --rose-deep: #9c1f49;
 
-  /* Typography & Dividers */
-  --text-main: #f5f0eb;      /* Primary text color */
-  --text-muted: #9e9499;     /* Secondary text for placeholders */
-  --border-subtle: #382f3c;  /* Section divider line */
+  /* Typography & Borders */
+  --text-main: #fbf5f8;
+  --text-secondary: #d7c7d4;
+  --text-muted: #b9a6c2;
+  --border-subtle: rgba(255, 143, 177, 0.22);
+  --border-rose: rgba(232, 56, 106, 0.65);
+
+  /* Layout */
+  --max-width: 1040px;
+  --radius: 10px;
 }
 
-/* Universal reset: removes default browser spacing and includes padding in width */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  background-color: var(--bg-stage);
-  color: var(--text-main);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
-  padding-bottom: 4rem;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Centers content and caps maximum width at 960px */
+body {
+  background-color: var(--bg-plum);
+  background-image: radial-gradient(circle at 50% 0%, #26143a 0%, var(--bg-plum) 55%, var(--bg-plum-deep) 100%);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Ambient Stage Spotlights & Falling Rose Petals Layer
+   ========================================================================== */
+
+.stage-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.spotlight {
+  position: absolute;
+  width: 68vw;
+  height: 68vw;
+  max-width: 860px;
+  max-height: 860px;
+  border-radius: 50%;
+  opacity: 0.22;
+  will-change: transform;
+}
+
+.spotlight--rose {
+  top: -18%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(255, 79, 135, 0.56) 0%, rgba(232, 56, 106, 0.24) 30%, rgba(232, 56, 106, 0.06) 54%, transparent 72%);
+  animation: roamSpotlightA 22s ease-in-out infinite alternate;
+}
+
+.spotlight--plum {
+  top: 18%;
+  right: -16%;
+  background: radial-gradient(circle, rgba(168, 72, 232, 0.44) 0%, rgba(120, 42, 185, 0.18) 32%, rgba(120, 42, 185, 0.05) 54%, transparent 72%);
+  animation: roamSpotlightB 27s ease-in-out infinite alternate;
+}
+
+.spotlight--warm {
+  bottom: -22%;
+  left: 20%;
+  background: radial-gradient(circle, rgba(255, 118, 152, 0.36) 0%, rgba(232, 56, 106, 0.14) 32%, rgba(232, 56, 106, 0.04) 55%, transparent 72%);
+  animation: roamSpotlightC 31s ease-in-out infinite alternate;
+}
+
+@keyframes roamSpotlightA {
+  0%   { transform: translate(0%, 0%) scale(1); }
+  50%  { transform: translate(32%, 18%) scale(1.12); }
+  100% { transform: translate(18%, 42%) scale(0.95); }
+}
+
+@keyframes roamSpotlightB {
+  0%   { transform: translate(0%, 0%) scale(1); }
+  50%  { transform: translate(-28%, 22%) scale(1.1); }
+  100% { transform: translate(-12%, -18%) scale(0.92); }
+}
+
+@keyframes roamSpotlightC {
+  0%   { transform: translate(0%, 0%) scale(1); }
+  50%  { transform: translate(16%, -24%) scale(1.08); }
+  100% { transform: translate(-20%, -10%) scale(0.96); }
+}
+
+#petal-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.reduce-motion .spotlight,
+body.reduce-motion #petal-canvas {
+  animation: none !important;
+  display: none;
+}
+
+/* Ensure site content sits above ambient backdrop */
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Layout Container & Navigation
+   ========================================================================== */
+
 .container {
   width: 100%;
-  max-width: 960px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.4rem;
 }
 
-/* Header & Navigation (sticky keeps header pinned at top during scroll) */
 .site-header {
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 1rem 0;
-  background-color: var(--bg-stage);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 30;
+  background-color: rgba(19, 10, 28, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-/* Flexbox aligns title on left and navigation links on right */
 .header-inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 4.25rem;
 }
 
-.site-title {
+.site-brand {
+  color: var(--rose-bright);
+  text-decoration: none;
   font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-amber);
+  white-space: nowrap;
+}
+
+.site-brand:hover {
+  color: var(--rose-soft);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-rose);
+  color: var(--text-main);
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.9rem;
+  cursor: pointer;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.35rem;
 }
 
 .site-nav a {
-  color: var(--text-main);
+  color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: color 0.15s ease;
 }
 
-.site-nav a:hover {
-  color: var(--accent-amber);
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--rose-bright);
 }
 
 .site-nav .nav-cta {
-  background-color: #7d3c4a;
-  color: var(--text-main);
-  border: 1px solid var(--accent-rose);
-  padding: 0.4rem 0.85rem;
-  border-radius: 4px;
-  font-weight: 600;
+  background-color: var(--rose-primary);
+  color: #ffffff;
+  padding: 0.45rem 0.95rem;
+  border-radius: 6px;
+  font-weight: 700;
 }
 
-.site-nav .nav-cta:hover {
-  background-color: #96495a;
+.site-nav .nav-cta:hover,
+.site-nav .nav-cta.active {
+  background-color: var(--rose-bright);
   color: #ffffff;
 }
 
-/* Page Sections */
-.hero-section {
-  padding: 3.5rem 0 2.5rem;
+@media (max-width: 780px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: rgba(19, 10, 28, 0.97);
+    border-bottom: 1px solid var(--border-rose);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 1.4rem 1.25rem;
+    gap: 0.85rem;
+  }
+  .site-nav.is-open {
+    display: flex;
+  }
+  .site-nav .nav-cta {
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   Typography & Sections
+   ========================================================================== */
+
+.page-hero {
+  padding: 3.25rem 0 2.25rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
-/* clamp(min, preferred, max) scales heading smoothly across screen sizes */
-.hero-section h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
+.eyebrow {
+  display: inline-block;
+  color: var(--rose-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  margin-bottom: 1rem;
-  color: var(--accent-amber);
+  margin-bottom: 0.65rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin-bottom: 3.45rem;
+}
+
+h1 .accent-word {
+  color: var(--rose-bright);
 }
 
 .section {
-  padding: 2.75rem 0;
+  padding: 3.6rem 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .section-heading {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-amber);
-  margin-bottom: 1.25rem;
+  letter-spacing: 0.16em;
+  color: var(--rose-bright);
+  margin-bottom: 3.1rem;
 }
 
-/* Placeholder Text Boxes */
-.placeholder-box {
-  background-color: var(--bg-card);
-  border: 2px solid var(--border-blush);
-  border-radius: 6px;
-  padding: 1.1rem 1.25rem;
-  color: var(--text-main);
-  font-size: 0.98rem;
+.sub-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--rose-soft);
+  margin-bottom: 0.65rem;
+}
+
+.lead-copy {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 72ch;
+}
+
+.prose p + p {
+  margin-top: 1.15rem;
+}
+
+/* ==========================================================================
+   Buttons & Links
+   ========================================================================== */
+
+.btn-row {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.5rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
 }
 
-.placeholder-box:hover {
-  border-color: #f7e1e4;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 0.78rem 1.4rem;
+  border-radius: 7px;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
 }
 
-.placeholder-box:focus-within {
-  border-color: var(--accent-amber);
-  border-style: solid;
-  box-shadow: 0 0 0 2px rgba(229, 152, 166, 0.22);
+.btn:hover {
+  transform: translateY(-1px);
 }
 
-/* Directly editable copy area inside each box */
+.btn--primary {
+  background-color: var(--rose-primary);
+  color: #ffffff;
+  border: 1px solid var(--rose-bright);
+}
+
+.btn--primary:hover {
+  background-color: var(--rose-bright);
+}
+
+.btn--secondary {
+  background-color: rgba(232, 56, 106, 0.12);
+  color: var(--text-main);
+  border: 1px solid var(--border-rose);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(232, 56, 106, 0.24);
+  border-color: var(--rose-bright);
+}
+
+.inline-link {
+  color: var(--rose-soft);
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: var(--rose-bright);
+}
+
+/* ==========================================================================
+   Rosevine Content Boxes & Editable Copy
+   ========================================================================== */
+
+.vine-box {
+  position: relative;
+  background-color: rgba(29, 16, 44, 0.88);
+  border: 1px solid rgba(245, 238, 242, 0.24);
+  border-radius: var(--radius);
+  padding: 1.65rem 2rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: visible;
+}
+
+/* Boxes framed by the growing linocut vine start completely borderless */
+.vine-box[data-vine="true"] {
+  border-color: transparent;
+}
+
+.vine-box:focus-within {
+  box-shadow: 0 0 0 2px rgba(255, 79, 135, 0.25);
+}
+
+.vine-box--banner {
+  background-color: rgba(45, 17, 46, 0.92);
+}
+
+.vine-box--tall {
+  min-height: 13rem;
+}
+
+.vine-box--blank {
+  min-height: 12rem;
+  border-style: dashed;
+  border-color: var(--border-subtle);
+  background-color: rgba(34, 19, 50, 0.45);
+}
+
+.vine-box > *:not(.lino-vine-svg):not(.border-petal) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Black & White Linocut Twisting 4-Sided Vine Frame SVG */
+.lino-vine-svg {
+  position: absolute;
+  inset: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+
+.lino-stem-carve {
+  fill: none;
+  stroke: #f5eef2;
+  stroke-width: 4.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lino-stem-ink {
+  fill: none;
+  stroke: #0b0512;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lino-tendril-carve {
+  fill: none;
+  stroke: #f5eef2;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lino-tendril-ink {
+  fill: none;
+  stroke: #0b0512;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lino-tip {
+  fill: none;
+  stroke: #f5eef2;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+/* Individual botanical parts stay completely hidden until the growing vine tip passes them */
+.lino-thorn,
+.lino-leaf-cluster {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scale(0.05) rotate(-18deg);
+  transition: opacity 0.32s ease, transform 0.55s cubic-bezier(0.34, 1.52, 0.64, 1);
+}
+
+.lino-thorn.lino-popped,
+.lino-leaf-cluster.lino-popped {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.lino-bloom {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: scale(0.08) translateY(10px) rotate(-14deg);
+  transition: opacity 0.45s ease, transform 0.72s cubic-bezier(0.34, 1.42, 0.64, 1);
+}
+
+.lino-bloom.lino-popped {
+  opacity: 1;
+  transform: scale(1) translateY(0) rotate(0deg);
+}
+
+/* Deep crimson-red linocut petals with crisp white carved outlines */
+.border-petal {
+  position: absolute;
+  width: 13px;
+  height: 9px;
+  border-radius: 75% 25% 65% 35% / 60% 40% 60% 40%;
+  background-color: #6e0a24;
+  border: 1.5px solid #f5eef2;
+  box-shadow: inset 2px 0 0 rgba(245, 238, 242, 0.55);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  animation: dropBorderPetal 4.8s ease-in forwards;
+}
+
+@keyframes dropBorderPetal {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.65);
+  }
+  12% {
+    opacity: 0.94;
+  }
+  65% {
+    opacity: 0.82;
+    transform: translate(var(--drift-x, 22px), 64px) rotate(140deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift-x-end, -14px), 118px) rotate(260deg) scale(0.88);
+  }
+}
+
+/* Editable Copy Areas */
 .editable-copy {
   outline: none;
   white-space: pre-wrap;
   word-break: break-word;
   cursor: text;
   min-height: 1.5em;
-  width: 100%;
-  flex-grow: 1;
+  color: var(--text-main);
 }
 
-.code-note {
+.editable-copy[contenteditable="false"] {
+  cursor: default;
+}
+
+.box-note {
+  display: block;
+  margin-top: 0.65rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   user-select: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 0.35rem;
 }
 
-.placeholder-box--short {
-  min-height: 3.5rem;
-}
-
-.placeholder-box--medium {
-  min-height: 11rem;
-}
-
-.placeholder-box--large {
-  min-height: 14rem;
-}
-
-/* Clean preview mode (toggled via bottom bar) */
-body.hide-hints .code-note {
+body.hide-hints .box-note {
   display: none;
 }
 
-body.hide-hints .placeholder-box {
-  border-style: solid;
-  border-color: var(--border-blush);
-}
+/* ==========================================================================
+   Grids, Cards, Media & Scrolling Gallery
+   ========================================================================== */
 
-/* CSS Grid Layouts */
-.logistics-grid {
+.grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
 }
 
-.info-layout {
+.grid-3 {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.1rem;
 }
 
-@media (max-width: 700px) {
-  .info-layout {
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 3.15rem;
+}
+
+.info-split {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 1.4rem;
+}
+
+@media (max-width: 820px) {
+  .grid-2,
+  .grid-3,
+  .hero-grid,
+  .info-split {
     grid-template-columns: 1fr;
   }
 }
 
-/* Performer Sign-Up Banner */
-.signup-banner {
-  background-color: var(--bg-banner);
-  border: 1px solid var(--accent-rose);
-  border-radius: 8px;
-  padding: 2rem;
-  margin: 2.5rem 0;
-}
-
-.signup-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
-
-.signup-content .placeholder-box {
-  width: 100%;
-}
-
-.btn-signup {
-  display: inline-block;
-  background-color: var(--accent-rose);
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1.05rem;
-  padding: 0.85rem 1.5rem;
-  border-radius: 6px;
-  transition: background-color 0.15s ease;
-}
-
-.btn-signup:hover {
-  background-color: var(--accent-rose-hover);
-}
-
-/* Media Placeholders (Video & Photos) */
-.video-slot {
-  margin-bottom: 1.25rem;
-}
-
-.media-placeholder {
-  background-color: var(--bg-card);
-  border: 2px solid var(--border-blush);
-  border-radius: 6px;
+/* Media Placeholders */
+.media-frame {
+  position: relative;
+  background-color: rgba(19, 10, 28, 0.85);
+  border: 1px dashed var(--border-rose);
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 0.35rem;
   padding: 1.5rem;
-  color: var(--text-main);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.92rem;
+  gap: 0.4rem;
+  color: var(--text-secondary);
 }
 
-.media-placeholder--video {
+.media-frame--video {
   aspect-ratio: 16 / 9;
   width: 100%;
 }
 
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 1rem;
+.media-frame--flyer {
+  aspect-ratio: 4 / 5;
+  width: 100%;
 }
 
-.media-placeholder--photo {
+.media-frame--photo {
   aspect-ratio: 4 / 3;
 }
 
-/* Footer */
-.site-footer {
-  padding: 2.5rem 0 3.5rem;
+.media-label {
+  font-weight: 700;
+  color: var(--rose-soft);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
 }
 
-/* Bottom-right live editor bar */
+/* Show Cards (Last Show / Up Next / Coming Soon) */
+.show-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  height: 100%;
+}
+
+.show-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: rgba(232, 56, 106, 0.18);
+  color: var(--rose-soft);
+  border: 1px solid var(--border-rose);
+}
+
+.show-badge--next {
+  background-color: var(--rose-primary);
+  color: #ffffff;
+  border-color: var(--rose-bright);
+}
+
+.show-card h3 {
+  font-size: 1.2rem;
+  color: var(--text-main);
+}
+
+.show-card .card-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* Horizontal Scrolling Photo Strip */
+.photo-scroller-wrap {
+  position: relative;
+}
+
+.photo-scroller {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.4rem 0 1rem;
+  scrollbar-color: var(--rose-primary) var(--bg-plum-deep);
+}
+
+.photo-scroller::-webkit-scrollbar {
+  height: 8px;
+}
+
+.photo-scroller::-webkit-scrollbar-track {
+  background: var(--bg-plum-deep);
+  border-radius: 999px;
+}
+
+.photo-scroller::-webkit-scrollbar-thumb {
+  background: var(--rose-primary);
+  border-radius: 999px;
+}
+
+.photo-slide {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+  .photo-slide {
+    flex: 0 0 82vw;
+  }
+}
+
+/* Performer & Volunteer Dropdowns (<details>) */
+.role-dropdown {
+  background-color: rgba(34, 19, 50, 0.88);
+  border: 1px solid var(--border-rose);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.role-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.15rem 1.4rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.role-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.role-dropdown summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--rose-bright);
+  transition: transform 0.2s ease;
+}
+
+.role-dropdown[open] summary::after {
+  content: "−";
+}
+
+.role-dropdown[open] summary {
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+.role-dropdown-body {
+  padding: 1.25rem 1.4rem 1.4rem;
+  color: var(--text-secondary);
+}
+
+.role-list {
+  margin: 0.75rem 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* ==========================================================================
+   Footer (Site Map + Venue + Socials)
+   ========================================================================== */
+
+.site-footer {
+  padding: 3.25rem 0 5rem;
+  background-color: rgba(19, 10, 28, 0.75);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 2rem;
+}
+
+@media (max-width: 820px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-col h4 {
+  color: var(--rose-bright);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.footer-links a:hover {
+  color: var(--rose-bright);
+}
+
+.footer-bottom {
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.motion-toggle-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.28rem 0.78rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.motion-toggle-btn:hover {
+  border-color: var(--rose-bright);
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   Localhost-Only Live Editor Pill Bar
+   ========================================================================== */
+
 .editor-bar {
   position: fixed;
   bottom: 1rem;
   right: 1rem;
-  background-color: #1f1a22;
-  border: 1px solid var(--accent-amber);
+  background-color: rgba(25, 14, 36, 0.95);
+  border: 1px solid var(--rose-bright);
   border-radius: 999px;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-size: 0.82rem;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.8rem;
   color: var(--text-main);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
   z-index: 100;
 }
 
+.editor-bar[hidden] {
+  display: none;
+}
+
 .editor-status {
-  color: var(--accent-amber);
+  color: var(--rose-soft);
   font-weight: 600;
 }
 
 .editor-btn {
-  background-color: var(--bg-stage);
+  background-color: var(--bg-plum-deep);
   color: var(--text-main);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
   padding: 0.25rem 0.65rem;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   cursor: pointer;
 }
 
 .editor-btn:hover {
-  border-color: var(--accent-amber);
+  border-color: var(--rose-bright);
 }
 
 .editor-btn--github {
-  background-color: var(--accent-rose);
-  border-color: var(--accent-rose);
+  background-color: var(--rose-primary);
+  border-color: var(--rose-bright);
   color: #ffffff;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .editor-btn--github:hover {
-  background-color: var(--accent-rose-hover);
-  border-color: var(--accent-rose-hover);
+  background-color: var(--rose-bright);
 }
 
 .editor-btn--github:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight,
+  #petal-canvas,
+  .border-petal {
+    display: none !important;
+    animation: none !important;
+  }
+  .lino-thorn,
+  .lino-leaf-cluster,
+  .lino-bloom {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

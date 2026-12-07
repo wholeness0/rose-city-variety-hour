@@ -1,0 +1,9 @@
+# Private organizer planning notes (kept local, never pushed publicly)
+todos.md
+website notes.txt
+
+# OS & Python cache files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
