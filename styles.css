@@ -17,10 +17,11 @@
   --rose-deep: #9c1f49;
 
   /* Typography & Borders */
-  --text-main: #fbf5f8;
-  --text-secondary: #d7c7d4;
-  --text-muted: #b9a6c2;
-  --border-subtle: rgba(255, 143, 177, 0.22);
+  --text-main: #f8e8ee;
+  --text-secondary: #dec7d4;
+  --text-muted: #bda7c4;
+  --border-blush: #f2d4df;
+  --border-subtle: rgba(242, 212, 223, 0.22);
   --border-rose: rgba(232, 56, 106, 0.65);
 
   /* Layout */
@@ -32,6 +33,11 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* Ensures docked sections/links stay hidden even on flex/grid components */
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -209,7 +215,7 @@ main,
 
 .site-nav .nav-cta {
   background-color: var(--rose-primary);
-  color: #ffffff;
+  color: var(--text-main);
   padding: 0.45rem 0.95rem;
   border-radius: 6px;
   font-weight: 700;
@@ -218,7 +224,7 @@ main,
 .site-nav .nav-cta:hover,
 .site-nav .nav-cta.active {
   background-color: var(--rose-bright);
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 @media (max-width: 780px) {
@@ -306,6 +312,21 @@ h1 .accent-word {
   max-width: 72ch;
 }
 
+.hero-tagline {
+  font-size: clamp(1.12rem, 2.2vw, 1.38rem);
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.hero-synopsis {
+  margin-top: 0.65rem;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 76ch;
+}
+
 .prose p + p {
   margin-top: 1.15rem;
 }
@@ -341,7 +362,7 @@ h1 .accent-word {
 
 .btn--primary {
   background-color: var(--rose-primary);
-  color: #ffffff;
+  color: var(--text-main);
   border: 1px solid var(--rose-bright);
 }
 
@@ -376,7 +397,7 @@ h1 .accent-word {
 .vine-box {
   position: relative;
   background-color: rgba(29, 16, 44, 0.88);
-  border: 1px solid rgba(245, 238, 242, 0.24);
+  border: 1px solid rgba(242, 212, 223, 0.28);
   border-radius: var(--radius);
   padding: 1.65rem 2rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -425,7 +446,7 @@ h1 .accent-word {
 
 .lino-stem-carve {
   fill: none;
-  stroke: #f5eef2;
+  stroke: var(--border-blush);
   stroke-width: 4.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -441,7 +462,7 @@ h1 .accent-word {
 
 .lino-tendril-carve {
   fill: none;
-  stroke: #f5eef2;
+  stroke: var(--border-blush);
   stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -457,7 +478,7 @@ h1 .accent-word {
 
 .lino-tip {
   fill: none;
-  stroke: #f5eef2;
+  stroke: var(--border-blush);
   stroke-width: 2.1;
   stroke-linecap: round;
   opacity: 0;
@@ -492,15 +513,15 @@ h1 .accent-word {
   transform: scale(1) translateY(0) rotate(0deg);
 }
 
-/* Deep crimson-red linocut petals with crisp white carved outlines */
+/* Deep crimson-red linocut petals with subtle blush-pink carved outlines */
 .border-petal {
   position: absolute;
   width: 13px;
   height: 9px;
   border-radius: 75% 25% 65% 35% / 60% 40% 60% 40%;
   background-color: #6e0a24;
-  border: 1.5px solid #f5eef2;
-  box-shadow: inset 2px 0 0 rgba(245, 238, 242, 0.55);
+  border: 1.5px solid var(--border-blush);
+  box-shadow: inset 2px 0 0 rgba(242, 212, 223, 0.55);
   pointer-events: none;
   z-index: 4;
   opacity: 0;
@@ -568,6 +589,10 @@ body.hide-hints .box-note {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.1rem;
+}
+
+.grid-3--single {
+  grid-template-columns: minmax(0, 420px);
 }
 
 .hero-grid {
@@ -655,7 +680,7 @@ body.hide-hints .box-note {
 
 .show-badge--next {
   background-color: var(--rose-primary);
-  color: #ffffff;
+  color: var(--text-main);
   border-color: var(--rose-bright);
 }
 
@@ -895,7 +920,7 @@ body.hide-hints .box-note {
 .editor-btn--github {
   background-color: var(--rose-primary);
   border-color: var(--rose-bright);
-  color: #ffffff;
+  color: var(--text-main);
   font-weight: 700;
 }
 

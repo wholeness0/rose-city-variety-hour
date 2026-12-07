@@ -33,9 +33,9 @@
         <a href="index.html">Home</a>
         <a href="shows.html">Shows</a>
         <a href="about.html" class="active">About</a>
-        <a href="partners.html">Partners</a>
-        <a href="support.html">Support</a>
-        <a href="contact.html">Contact</a>
+        <a href="partners.html" hidden data-docked="nav-partners">Partners</a>
+        <a href="support.html" hidden data-docked="nav-support">Support</a>
+        <a href="contact.html" hidden data-docked="nav-contact">Contact</a>
         <a href="get-involved.html" class="nav-cta">Get Involved</a>
       </nav>
     </div>
@@ -48,30 +48,35 @@
       <h1>About <span class="accent-word">Us</span></h1>
     </section>
 
-    <!-- Exact unedited draft copy (editable directly on localhost) -->
     <section class="section">
       <h2 class="section-heading">What Is Rose City Variety Hour</h2>
       <div class="vine-box" data-vine="true">
-        <div class="editable-copy prose" data-key="about_overview">Rose City Variety Hour is a monthly community show based in Portland, Oregon. The goal of this project is to bring together both new and veteran performers on one stage to try new material, gain confidence on stage, and build connections with fellow artists of all disciplines. Our show strives to represent a wide variety of performing arts and is proud to welcome the diversity of Portland's artist community. At the end of each performance, audience members have the opportunity to give written feedback, thoughts and feelings based on what they've seen.</div>
+        <div class="editable-copy prose" data-key="about_overview">Rose City Variety Hour is a monthly community show in Portland, Oregon. We put newcomers and veteran performers on the same stage to test fresh material and meet artists working outside their usual circles. Every kind of performing art belongs on our bill. When the show wraps, the audience can leave written notes and reactions for the performers.</div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-heading">Our Mission</h2>
       <div class="vine-box" data-vine="true">
-        <div class="editable-copy prose" data-key="about_mission">Our mission is to create a space for artists to experiment and bring their ideas, no matter how concrete or polished, in front of a live audience. Being performance artists ourselves, we felt the need for a non-commercial recurring community event where artists can try new ideas onstage without the pressure of conforming to commercial expectations, develop their artistry and give a space to creation. Additionally, we are passionate about providing an accessible space in which aspiring performers can become inspired, gain experience, and feel called to create. A core component of the soul of our hopes for these events is to create a home for true collaboration across disciplines, to create encounters between a diverse array of artists who might not otherwise have met. We delight in the birth of novel combinations of performance art - a true mishmash of talent, artistry and creative output. We strive to include the richness and diversity of our artistic community in our shows and hope to foster a welcoming, accepting and experimental creative community where artists and spectators alike can discover the creative potential of our community.</div>
+        <div class="editable-copy prose" data-key="about_mission">Rose City Variety Hour is inspired by Essais de cirque, the monthly work-in-progress nights at Le Lido circus school in Toulouse, France. Those nights give artists a real stage to test early sketches in front of a live crowd and hear honest reactions afterward. We're bringing that same tradition home to Portland and opening it up to every performing art.
+
+We are performance artists ourselves, and we wanted a recurring, non-commercial stage where you can put an idea in front of a live audience no matter how rough or polished it feels. Getting stage time shouldn't mean sanding your act down to fit commercial expectations. Aspiring performers also need an accessible way to step under stage lights and build real experience.
+
+When we put different disciplines on one bill, Portland artists who wouldn't meet otherwise end up sharing a green room and making new work together. We love a real mishmash. When performers and spectators share a welcoming, experimental space, everyone sees what local artists make when nobody has to play it safe.</div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-heading">Audience &amp; Community</h2>
       <div class="vine-box" data-vine="true">
-        <div class="editable-copy prose" data-key="about_audience">The experience of the audience is essential to the life of our shows. Without an audience to share ideas and speak with, the inspiration of the artist has no home. Our shows are predicated upon the interplay between spectator and performer. Our shows are fostered and fueled by the community - volunteers, performers, and spectators. While a big part of our mission is to support artists, community is at the very core of our values, and we also want to provide opportunities for community involvement across the board, whether that be volunteering behind the scenes to develop skills in stage management or tech, to providing community feedback and ideas. This is a community project and is open to anyone and everyone who wants to be a part of it. Not just a place for artists to be creative, but a place for audience members to get involved and share in this creative venture. Communal forum.</div>
+        <div class="editable-copy prose" data-key="about_audience">Without an audience to share ideas with, an artist's work has no home. A live show happens in the back-and-forth between the stage and the seats, and performers, volunteers, and the people in the crowd keep these nights running.
+
+We built this show for performers, and we built just as many ways for everyone else to pitch in. You can volunteer backstage to learn stage management or tech, help run the house, or hand in written feedback and ideas at the end of the night. Anyone who wants to be part of this communal forum belongs here, onstage or off.</div>
       </div>
     </section>
 
-    <!-- Staff Bios, Accessibility, Inclusion, Financials, News -->
-    <section class="section">
+    <!-- DOCKED: Staff Bios, Accessibility, Inclusion, Financials, News (remove `hidden` when ready) -->
+    <section class="section" hidden data-docked="about-team-statements">
       <h2 class="section-heading">Team &amp; Statements</h2>
       <div class="grid-2">
         <div class="vine-box vine-box--tall" data-vine="true">
@@ -118,23 +123,23 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="shows.html">Shows &amp; Archive</a></li>
             <li><a href="about.html">About &amp; Mission</a></li>
-            <li><a href="partners.html">Community Partners</a></li>
+            <li hidden data-docked="footer-partners"><a href="partners.html">Community Partners</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Participate</h4>
           <ul class="footer-links">
             <li><a href="get-involved.html">Performers &amp; Volunteers</a></li>
-            <li><a href="support.html#donate">Donate</a></li>
-            <li><a href="support.html#feedback">Audience Feedback</a></li>
-            <li><a href="contact.html">Contact &amp; Collaborate</a></li>
+            <li hidden data-docked="footer-donate"><a href="support.html#donate">Donate</a></li>
+            <li hidden data-docked="footer-feedback"><a href="support.html#feedback">Audience Feedback</a></li>
+            <li hidden data-docked="footer-contact"><a href="contact.html">Contact &amp; Collaborate</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Stay Connected</h4>
           <ul class="footer-links">
-            <li><a href="contact.html#socials">Instagram (link TBD)</a></li>
-            <li><a href="support.html#newsletter">Email List Signup</a></li>
+            <li hidden data-docked="footer-instagram"><a href="contact.html#socials">Instagram (link TBD)</a></li>
+            <li hidden data-docked="footer-newsletter"><a href="support.html#newsletter">Email List Signup</a></li>
             <li><a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer">Venue: Alberta Abbey &rarr;</a></li>
           </ul>
         </div>

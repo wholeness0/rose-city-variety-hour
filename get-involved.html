@@ -33,9 +33,9 @@
         <a href="index.html">Home</a>
         <a href="shows.html">Shows</a>
         <a href="about.html">About</a>
-        <a href="partners.html">Partners</a>
-        <a href="support.html">Support</a>
-        <a href="contact.html">Contact</a>
+        <a href="partners.html" hidden data-docked="nav-partners">Partners</a>
+        <a href="support.html" hidden data-docked="nav-support">Support</a>
+        <a href="contact.html" hidden data-docked="nav-contact">Contact</a>
         <a href="get-involved.html" class="nav-cta active">Get Involved</a>
       </nav>
     </div>
@@ -48,18 +48,17 @@
       <h1>Get <span class="accent-word">Involved</span></h1>
     </section>
 
-    <!-- Exact unedited registration copy -->
     <section class="section">
       <div class="vine-box vine-box--banner" data-vine="true">
-        <div class="editable-copy prose" data-key="registration_intro">Hello and welcome to our artist and volunteer registration page! We are so happy that you are here.
+        <div class="editable-copy prose" data-key="registration_intro">Welcome to our artist and volunteer registration page. We're glad you found us.
 
-Currently, we are accepting applications for all types of performing arts and looking for volunteers to be ushers, stage hands, and stage managers. Have something that you are looking to try on stage in front of a live audience? Want to gain experience but don't know where to start? If you are looking to experiment with a new idea, discover your artistic voice, conquer your stage fright, or work in a professional environment geared towards uplifting all types of artists, then this show is for you!
+We cast every month across all performing arts, and we need volunteers to work as ushers, stagehands, and stage managers. Got a piece you want to test in front of a live crowd, or want stage experience without knowing where to start? Bring a piece right where it stands today, a five-minute rough sketch or the opening chapter of a bigger show, and test it in front of live eyes. Come find your voice, work through stage fright, or get reps in a supportive professional space built for working artists.
 
-Our show is family friendly, and we are looking for acts between five and ten minutes total (this is flexible; let us know if you have a longer act and we can discuss specifics).
+Shows are family friendly, and we look for acts running five to ten minutes. If your piece runs longer, note that in the form and we'll talk through it.
 
-All performers can expect to receive some monetary compensation, high quality photos and video of their act, and feedback from the audience if desired.
+Every cast performer receives a stipend, plus high-quality photos and video of their set and optional written feedback from the audience.
 
-Please follow the link below to fill out our Artist &amp; Volunteer Registration Form, which we cast our shows from monthly. Someone from our team will reach out to you to confirm availability and further details about your act/role.</div>
+Fill out the Artist &amp; Volunteer Registration Form below to join our monthly casting pool. Someone on our team will follow up to confirm dates and details for your act or crew role.</div>
 
         <div class="btn-row">
           <a
@@ -68,7 +67,7 @@ Please follow the link below to fill out our Artist &amp; Volunteer Registration
             rel="noopener noreferrer"
             class="btn btn--primary"
           >
-            Artist &amp; Volunteer Registration Form &rarr;
+            Apply to Perform or Volunteer &rarr;
           </a>
         </div>
       </div>
@@ -79,29 +78,30 @@ Please follow the link below to fill out our Artist &amp; Volunteer Registration
       <h2 class="section-heading">Roles &amp; Requirements</h2>
 
       <details class="role-dropdown" open>
-        <summary>Performers — What We Look For</summary>
+        <summary>What We Look For in Performers</summary>
         <div class="role-dropdown-body">
-          <div class="editable-copy" data-key="performer_dropdown">• All performing arts disciplines welcome (new and veteran artists).
-• Family-friendly content.
-• Target act length: 5–10 minutes (flexible if discussed ahead of time).
-• Performers receive monetary compensation, high-quality photos and video of their set, and optional written audience feedback.
-• Cast monthly from the Artist &amp; Volunteer Registration Form.</div>
+          <div class="editable-copy" data-key="performer_dropdown">• All performing arts disciplines welcome, for both first-timers and veteran artists.
+• Family-friendly sets.
+• Target length: 5 to 10 minutes (mention longer pieces in the form and we'll talk through it).
+• Every cast performer receives a stipend, high-quality photos and video of their set, and optional written feedback from the crowd.
+• We cast monthly from the Artist &amp; Volunteer Registration Form.</div>
           <span class="box-note">Performer agreement / liability &amp; photo release link placeholder</span>
         </div>
       </details>
 
       <details class="role-dropdown">
-        <summary>Volunteers — Roles &amp; Details</summary>
+        <summary>Volunteer Roles &amp; Details</summary>
         <div class="role-dropdown-body">
-          <div class="editable-copy" data-key="volunteer_dropdown">• Ushers: welcome guests, check tickets, and hand out post-show feedback slips.
-• Stage Hands: help reset props, mics, and gear between acts.
-• Stage Managers &amp; Tech: coordinate run-of-show timing, cues, sound, and lights.
-• No prior professional experience required for entry roles — great way to build live-production skills.</div>
+          <div class="editable-copy" data-key="volunteer_dropdown">• Ushers: welcome guests, check tickets, and pass out post-show feedback slips.
+• Stagehands: help reset props, mics, and gear between acts.
+• Stage managers &amp; tech: coordinate run-of-show timing, cues, sound, and lights.
+• You don't need prior production experience for entry roles, so it's an easy way to learn live tech and stage work.</div>
           <span class="box-note">Update call times, perks, and shift lengths here</span>
         </div>
       </details>
 
-      <details class="role-dropdown">
+      <!-- DOCKED: Open Mic Portion (remove `hidden` once format is finalized) -->
+      <details class="role-dropdown" hidden data-docked="get-involved-open-mic">
         <summary>Open Mic Portion (Coming Soon / TBD)</summary>
         <div class="role-dropdown-body">
           <div class="editable-copy" data-key="open_mic_dropdown">Open mic sign-up rules, slot length, and venue perks (TBD).</div>
@@ -127,23 +127,23 @@ Please follow the link below to fill out our Artist &amp; Volunteer Registration
             <li><a href="index.html">Home</a></li>
             <li><a href="shows.html">Shows &amp; Archive</a></li>
             <li><a href="about.html">About &amp; Mission</a></li>
-            <li><a href="partners.html">Community Partners</a></li>
+            <li hidden data-docked="footer-partners"><a href="partners.html">Community Partners</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Participate</h4>
           <ul class="footer-links">
             <li><a href="get-involved.html">Performers &amp; Volunteers</a></li>
-            <li><a href="support.html#donate">Donate</a></li>
-            <li><a href="support.html#feedback">Audience Feedback</a></li>
-            <li><a href="contact.html">Contact &amp; Collaborate</a></li>
+            <li hidden data-docked="footer-donate"><a href="support.html#donate">Donate</a></li>
+            <li hidden data-docked="footer-feedback"><a href="support.html#feedback">Audience Feedback</a></li>
+            <li hidden data-docked="footer-contact"><a href="contact.html">Contact &amp; Collaborate</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Stay Connected</h4>
           <ul class="footer-links">
-            <li><a href="contact.html#socials">Instagram (link TBD)</a></li>
-            <li><a href="support.html#newsletter">Email List Signup</a></li>
+            <li hidden data-docked="footer-instagram"><a href="contact.html#socials">Instagram (link TBD)</a></li>
+            <li hidden data-docked="footer-newsletter"><a href="support.html#newsletter">Email List Signup</a></li>
             <li><a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer">Venue: Alberta Abbey &rarr;</a></li>
           </ul>
         </div>

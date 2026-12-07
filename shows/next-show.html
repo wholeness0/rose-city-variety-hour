@@ -33,9 +33,9 @@
         <a href="../index.html">Home</a>
         <a href="../shows.html" class="active">Shows</a>
         <a href="../about.html">About</a>
-        <a href="../partners.html">Partners</a>
-        <a href="../support.html">Support</a>
-        <a href="../contact.html">Contact</a>
+        <a href="../partners.html" hidden data-docked="nav-partners">Partners</a>
+        <a href="../support.html" hidden data-docked="nav-support">Support</a>
+        <a href="../contact.html" hidden data-docked="nav-contact">Contact</a>
         <a href="../get-involved.html" class="nav-cta">Get Involved</a>
       </nav>
     </div>
@@ -45,18 +45,19 @@
 
     <section class="page-hero">
       <span class="eyebrow">Up Next &bull; <a class="inline-link" href="../shows.html">&larr; All Shows</a></span>
-      <h1><span class="editable-copy" data-key="show_title">Next Show Title</span></h1>
+      <h1><span class="editable-copy" data-key="show_title">January 14, 2027</span></h1>
 
       <div class="hero-grid" style="margin-top: 1.5rem;">
         <div class="vine-box" data-vine="true">
           <h2 class="sub-heading">Date, Time &amp; Tickets</h2>
-          <div class="editable-copy" data-key="show_logistics">Date: TBD
-Doors / Showtime: TBD
+          <div class="editable-copy" data-key="show_logistics">Date: January 14, 2027
+Time: 5pm-7pm
 Venue: Alberta Abbey (126 NE Alberta St, Portland)
-Tickets: Pricing TBD with venue</div>
+Tickets: Pricing TBD with venue (Family Friendly)</div>
           <div class="btn-row">
             <a href="#tickets" class="btn btn--primary">Buy Tickets (Link TBD) &rarr;</a>
-            <a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Alberta Abbey Info</a>
+            <!-- Replace href below with the specific Alberta Abbey event details URL once live -->
+            <a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Alberta Abbey Show Details (Link TBD) &rarr;</a>
           </div>
         </div>
 
@@ -67,7 +68,8 @@ Tickets: Pricing TBD with venue</div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- DOCKED: Artist Lineup & Featured Acts (remove `hidden` once cast is announced) -->
+    <section class="section" hidden data-docked="next-show-lineup">
       <h2 class="section-heading">Artist Lineup &amp; Featured Acts</h2>
       <div class="info-split">
         <div class="vine-box vine-box--tall" data-vine="true">
@@ -84,8 +86,9 @@ Tickets: Pricing TBD with venue</div>
     </section>
 
     <section class="section">
-      <h2 class="section-heading">Promo Clip &amp; Photos</h2>
-      <div class="media-frame media-frame--video" style="margin-bottom: 1.25rem;">
+      <h2 class="section-heading">Photos</h2>
+      <!-- DOCKED: Teaser Video Clip (remove `hidden` once clip is ready) -->
+      <div class="media-frame media-frame--video" style="margin-bottom: 1.25rem;" hidden data-docked="next-show-video">
         <span class="media-label">Small Video Clip / Teaser</span>
       </div>
       <div class="photo-scroller">

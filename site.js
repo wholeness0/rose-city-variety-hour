@@ -76,7 +76,7 @@
       ctx.rotate(p.angle);
       ctx.globalAlpha = p.alpha + 0.16;
       ctx.fillStyle = "#6e0a24";
-      ctx.strokeStyle = "#f5eef2";
+      ctx.strokeStyle = "#f2d4df";
       ctx.lineWidth = 1.1;
       ctx.beginPath();
       ctx.moveTo(0, -p.size * 0.5);
@@ -177,10 +177,10 @@
      ------------------------------------------------------------------------ */
   const SVG_NS = "http://www.w3.org/2000/svg";
   const INK = "#0b0512";
-  const CARVE = "#f5eef2";
+  const CARVE = "#f2d4df";
   // Deepest crimson-red fill with crisp white carved linocut lines
   const ROSE_INK = "#6e0a24";
-  const ROSE_CARVE = "#f5eef2";
+  const ROSE_CARVE = "#f2d4df";
 
   function createSvgEl(tag, attrs) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -638,9 +638,9 @@
     const parent = box.parentElement;
     if (!parent) return { hasLeft: false, hasRight: false };
 
-    const siblings = parent.querySelectorAll(":scope > .vine-box[data-vine='true']");
+    const siblings = parent.querySelectorAll(":scope > .vine-box[data-vine='true']:not([hidden])");
     siblings.forEach(function (sib) {
-      if (sib === box) return;
+      if (sib === box || sib.closest("[hidden]")) return;
       const sr = sib.getBoundingClientRect();
       // Check if sibling is on roughly the same horizontal row
       const verticalOverlap = Math.min(r.bottom, sr.bottom) - Math.max(r.top, sr.top);
@@ -1045,7 +1045,9 @@
     }, 4900);
   }
 
-  const vineBoxes = Array.from(document.querySelectorAll(".vine-box[data-vine='true']"));
+  const vineBoxes = Array.from(document.querySelectorAll(".vine-box[data-vine='true']")).filter(function (box) {
+    return !box.closest("[hidden]");
+  });
   if (vineBoxes.length > 0) {
     function ensureBuilt(box, idx) {
       if (!box._vineState) {

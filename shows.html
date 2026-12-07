@@ -33,9 +33,9 @@
         <a href="index.html">Home</a>
         <a href="shows.html" class="active">Shows</a>
         <a href="about.html">About</a>
-        <a href="partners.html">Partners</a>
-        <a href="support.html">Support</a>
-        <a href="contact.html">Contact</a>
+        <a href="partners.html" hidden data-docked="nav-partners">Partners</a>
+        <a href="support.html" hidden data-docked="nav-support">Support</a>
+        <a href="contact.html" hidden data-docked="nav-contact">Contact</a>
         <a href="get-involved.html" class="nav-cta">Get Involved</a>
       </nav>
     </div>
@@ -44,18 +44,18 @@
   <main class="container">
 
     <section class="page-hero">
-      <span class="eyebrow">Calendar &amp; Show Archive</span>
+      <span class="eyebrow">Calendar &amp; Show Info</span>
       <h1>Monthly <span class="accent-word">Shows</span></h1>
       <div class="vine-box" data-vine="true">
-        <div class="editable-copy" data-key="shows_intro">Browse our previous show recap, the next upcoming night at Alberta Abbey, and future monthly dates.</div>
+        <div class="editable-copy" data-key="shows_intro">Details, tickets, and venue info for our upcoming night at Alberta Abbey in Portland.</div>
       </div>
     </section>
 
-    <!-- 3-Slot Show Navigation (Last Show, Next Show, Show After That) -->
+    <!-- Shows Strip (remove grid-3--single and `hidden` on Last Show / Coming Soon when ready) -->
     <section class="section">
-      <h2 class="section-heading">Season Lineup</h2>
-      <div class="grid-3">
-        <article class="vine-box show-card" data-vine="true">
+      <h2 class="section-heading">Up Next</h2>
+      <div class="grid-3 grid-3--single">
+        <article class="vine-box show-card" data-vine="true" hidden data-docked="shows-last-show">
           <span class="show-badge">Last Show</span>
           <div class="media-frame media-frame--flyer">
             <span class="media-label">Last Show Flyer</span>
@@ -73,15 +73,15 @@ Lineup recap, photos, and highlight clip.</div>
           <div class="media-frame media-frame--flyer">
             <span class="media-label">Next Show Flyer</span>
           </div>
-          <h3><span class="editable-copy" data-key="card_next_title">Next Show Title</span></h3>
-          <div class="editable-copy" data-key="card_next_meta">Date &amp; Doors / Showtime
-Alberta Abbey &bull; Pricing TBD</div>
+          <h3><span class="editable-copy" data-key="card_next_title">January 14, 2027</span></h3>
+          <div class="editable-copy" data-key="card_next_meta">5pm-7pm &bull; Alberta Abbey
+Pricing TBD &bull; Family Friendly</div>
           <div class="card-actions">
-            <a href="shows/next-show.html" class="btn btn--primary">Lineup &amp; Tickets &rarr;</a>
+            <a href="shows/next-show.html" class="btn btn--primary">Show Details &amp; Tickets &rarr;</a>
           </div>
         </article>
 
-        <article class="vine-box show-card" data-vine="true">
+        <article class="vine-box show-card" data-vine="true" hidden data-docked="shows-upcoming-show">
           <span class="show-badge">Coming Soon</span>
           <div class="media-frame media-frame--flyer">
             <span class="media-label">Upcoming Show Flyer</span>
@@ -102,17 +102,16 @@ Performer applications open.</div>
       <div class="grid-2">
         <div class="vine-box" data-vine="true">
           <h3 class="sub-heading">Alberta Abbey</h3>
-          <div class="editable-copy" data-key="venue_details">126 NE Alberta St, Portland, OR 97211
-Accessibility, parking, and doors information TBD.</div>
+          <div class="editable-copy" data-key="venue_details">126 NE Alberta St, Portland, OR 97211</div>
           <div class="btn-row">
-            <a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Visit Alberta Abbey Site &rarr;</a>
+            <!-- Replace href below with the specific Alberta Abbey event details URL once live -->
+            <a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Alberta Abbey Show Details (Link TBD) &rarr;</a>
           </div>
         </div>
 
         <div class="vine-box" data-vine="true">
-          <h3 class="sub-heading">Tickets &amp; Open Mic</h3>
-          <div class="editable-copy" data-key="ticket_details">Ticket pricing and purchase link (TBD with venue).
-Open mic segment details (TBD).</div>
+          <h3 class="sub-heading">Tickets</h3>
+          <div class="editable-copy" data-key="ticket_details">Ticket pricing and purchase link (TBD with venue).</div>
           <div class="btn-row">
             <a href="shows/next-show.html" class="btn btn--primary">Next Show Tickets &rarr;</a>
           </div>
@@ -138,23 +137,23 @@ Open mic segment details (TBD).</div>
             <li><a href="index.html">Home</a></li>
             <li><a href="shows.html">Shows &amp; Archive</a></li>
             <li><a href="about.html">About &amp; Mission</a></li>
-            <li><a href="partners.html">Community Partners</a></li>
+            <li hidden data-docked="footer-partners"><a href="partners.html">Community Partners</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Participate</h4>
           <ul class="footer-links">
             <li><a href="get-involved.html">Performers &amp; Volunteers</a></li>
-            <li><a href="support.html#donate">Donate</a></li>
-            <li><a href="support.html#feedback">Audience Feedback</a></li>
-            <li><a href="contact.html">Contact &amp; Collaborate</a></li>
+            <li hidden data-docked="footer-donate"><a href="support.html#donate">Donate</a></li>
+            <li hidden data-docked="footer-feedback"><a href="support.html#feedback">Audience Feedback</a></li>
+            <li hidden data-docked="footer-contact"><a href="contact.html">Contact &amp; Collaborate</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Stay Connected</h4>
           <ul class="footer-links">
-            <li><a href="contact.html#socials">Instagram (link TBD)</a></li>
-            <li><a href="support.html#newsletter">Email List Signup</a></li>
+            <li hidden data-docked="footer-instagram"><a href="contact.html#socials">Instagram (link TBD)</a></li>
+            <li hidden data-docked="footer-newsletter"><a href="support.html#newsletter">Email List Signup</a></li>
             <li><a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer">Venue: Alberta Abbey &rarr;</a></li>
           </ul>
         </div>
