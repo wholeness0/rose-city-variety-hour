@@ -29,13 +29,33 @@
   const navToggle = document.querySelector(".nav-toggle");
   const siteNav = document.querySelector(".site-nav");
   if (navToggle && siteNav) {
-    navToggle.addEventListener("click", function () {
-      const open = siteNav.classList.toggle("is-open");
+    function setNavOpen(open) {
+      siteNav.classList.toggle("is-open", open);
       if (siteHeader) {
         siteHeader.classList.toggle("is-menu-open", open);
       }
       navToggle.setAttribute("aria-expanded", String(open));
       navToggle.textContent = open ? "Close" : "Menu";
+    }
+
+    navToggle.addEventListener("click", function () {
+      setNavOpen(!siteNav.classList.contains("is-open"));
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!siteNav.classList.contains("is-open")) return;
+      if (siteNav.contains(e.target) || navToggle.contains(e.target)) return;
+      setNavOpen(false);
+      if (!e.target.closest(".site-brand")) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && siteNav.classList.contains("is-open")) {
+        setNavOpen(false);
+      }
     });
   }
 
