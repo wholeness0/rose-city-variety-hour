@@ -14,9 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/video/rcvh-promo-desktop-poster-v2.webp" media="(min-width: 821px)" type="image/webp">
+  <link rel="preload" as="image" href="assets/video/rcvh-promo-mobile-poster-v2.webp" media="(max-width: 820px)" type="image/webp">
   <script src="site.js" defer></script>
 </head>
-<body data-page="index.html">
+<body data-page="index.html" class="has-hero-video">
 
   <!-- Ambient roaming stage spotlights and falling rose petals -->
   <div class="stage-backdrop" aria-hidden="true">
@@ -43,13 +45,37 @@
     </div>
   </header>
 
+  <!-- Full-Bleed Background Promo Video Hero (Desktop 16:9 / Mobile 9:16) -->
+  <section class="hero-cinema promo-video" data-docked="home-promo-video">
+    <video class="hero-cinema__video promo-video__el" muted loop playsinline preload="none"
+           aria-label="Short silent montage of acts from past Portland open stages: aerial hoop, juggling on roller skates, partner acrobatics, and more"
+           data-promo
+           data-desktop-av1="assets/video/rcvh-promo-desktop-v2.av1.mp4"
+           data-desktop-h264="assets/video/rcvh-promo-desktop-v2.h264.mp4"
+           data-desktop-poster="assets/video/rcvh-promo-desktop-poster-v2.webp"
+           data-mobile-av1="assets/video/rcvh-promo-mobile-v2.av1.mp4"
+           data-mobile-h264="assets/video/rcvh-promo-mobile-v2.h264.mp4"
+           data-mobile-poster="assets/video/rcvh-promo-mobile-poster-v2.webp"></video>
+    <div class="hero-cinema__scrim" aria-hidden="true"></div>
+    <div class="container hero-cinema__inner">
+      <div class="hero-cinema__copy">
+        <span class="eyebrow">Portland, Oregon &bull; Monthly Live Show</span>
+        <h1>Rose City<br><span class="accent-word">Variety Hour</span></h1>
+      </div>
+      <div class="hero-cinema__controls">
+        <button type="button" class="promo-video__toggle" aria-pressed="false" aria-label="Pause promo video">Pause</button>
+        <a href="#show-intro" class="hero-cinema__scroll" aria-label="Scroll to show details">
+          <span>Scroll</span>
+          <span class="hero-cinema__scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <main class="container">
 
-    <!-- Top Hero: Promo Video + Show #1 Flyer & Logistics -->
-    <section class="page-hero">
-      <span class="eyebrow">Portland, Oregon &bull; Monthly Live Show</span>
-      <h1>Rose City <span class="accent-word">Variety Hour</span></h1>
-
+    <!-- Tagline + Show #1 Flyer & Logistics -->
+    <section class="page-hero page-hero--below-video" id="show-intro">
       <div class="vine-box" data-vine="true" style="margin-bottom: 1.5rem;">
         <div class="editable-copy hero-tagline" data-key="tagline">Portland's monthly community stage for brand-new acts you won't catch anywhere else.</div>
         <div class="editable-copy hero-synopsis" data-key="hero_synopsis">Every bill pairs first-timers and veteran artists across all performing arts for a family-friendly night at Alberta Abbey. Catch the first glimpse of new work right where it stands tonight, then pass written reactions back to the performers after the final act.</div>
@@ -57,12 +83,6 @@
 
       <div class="hero-grid">
         <div>
-          <!-- DOCKED: 30-45s Promo Video Slot (remove `hidden` once promo cut is ready) -->
-          <div class="media-frame media-frame--video" style="margin-bottom: 1.25rem;" hidden data-docked="home-promo-video">
-            <span class="media-label">Promo Video (30–45s)</span>
-            <span>Replace with embedded &lt;video&gt; or YouTube/Vimeo &lt;iframe&gt;</span>
-          </div>
-
           <div class="grid-3">
             <div class="vine-box">
               <div class="editable-copy" data-key="next_date">January 14, 2027

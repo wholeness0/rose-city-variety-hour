@@ -7,16 +7,28 @@
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Mobile Navigation Toggle
+     1. Mobile Navigation Toggle & Floating Hero Header Scroll State
      ------------------------------------------------------------------------ */
+  const siteHeader = document.querySelector(".site-header");
   const navToggle = document.querySelector(".nav-toggle");
   const siteNav = document.querySelector(".site-nav");
   if (navToggle && siteNav) {
     navToggle.addEventListener("click", function () {
       const open = siteNav.classList.toggle("is-open");
+      if (siteHeader) {
+        siteHeader.classList.toggle("is-menu-open", open);
+      }
       navToggle.setAttribute("aria-expanded", String(open));
       navToggle.textContent = open ? "Close" : "Menu";
     });
+  }
+
+  if (siteHeader && document.body.classList.contains("has-hero-video")) {
+    function syncHeaderScroll() {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 40);
+    }
+    syncHeaderScroll();
+    window.addEventListener("scroll", syncHeaderScroll, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
@@ -161,6 +173,9 @@
       }
     } else {
       startPetalLoop();
+    }
+    if (typeof window._rcvhSyncPromoMotion === "function") {
+      window._rcvhSyncPromoMotion(petalsPaused);
     }
     updateMotionButtons();
   }
@@ -1173,6 +1188,149 @@
         });
       }, 240);
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     3b. Responsive Silent Promo Video (Desktop 16:9 / Mobile 4:5)
+     ------------------------------------------------------------------------ */
+  const promoVideo = document.querySelector("video[data-promo]");
+  if (promoVideo) {
+    const promoWrap = promoVideo.closest(".promo-video");
+    const promoToggle = promoWrap ? promoWrap.querySelector(".promo-video__toggle") : null;
+    const mobileMq = window.matchMedia ? window.matchMedia("(max-width: 820px)") : null;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+
+    let loadedVariant = null;
+    let userPaused = false;
+    let isVisible = false;
+
+    function getVariant() {
+      return mobileMq && mobileMq.matches ? "mobile" : "desktop";
+    }
+
+    function applyPoster(variant) {
+      const nextPoster = variant === "mobile" ? promoVideo.dataset.mobilePoster : promoVideo.dataset.desktopPoster;
+      if (nextPoster && promoVideo.getAttribute("poster") !== nextPoster) {
+        promoVideo.setAttribute("poster", nextPoster);
+      }
+    }
+
+    function loadVariant(variant) {
+      while (promoVideo.firstChild) {
+        promoVideo.removeChild(promoVideo.firstChild);
+      }
+      const av1Src = variant === "mobile" ? promoVideo.dataset.mobileAv1 : promoVideo.dataset.desktopAv1;
+      const h264Src = variant === "mobile" ? promoVideo.dataset.mobileH264 : promoVideo.dataset.desktopH264;
+
+      if (av1Src) {
+        const s1 = document.createElement("source");
+        s1.src = av1Src;
+        s1.type = 'video/mp4; codecs="av01.0.04M.08"';
+        promoVideo.appendChild(s1);
+      }
+      if (h264Src) {
+        const s2 = document.createElement("source");
+        s2.src = h264Src;
+        s2.type = "video/mp4";
+        promoVideo.appendChild(s2);
+      }
+      promoVideo.load();
+      loadedVariant = variant;
+    }
+
+    function syncButton() {
+      if (!promoToggle) return;
+      const paused = promoVideo.paused;
+      promoToggle.textContent = paused ? "Play" : "Pause";
+      promoToggle.setAttribute("aria-pressed", String(paused));
+      promoToggle.setAttribute("aria-label", paused ? "Play promo video" : "Pause promo video");
+    }
+
+    function canAutoplay() {
+      return !prefersReduced && !petalsPaused && !saveData && !userPaused;
+    }
+
+    function attemptPlay() {
+      const variant = getVariant();
+      if (loadedVariant !== variant) {
+        loadVariant(variant);
+      }
+      const p = promoVideo.play();
+      if (p && typeof p.then === "function") {
+        p.then(syncButton).catch(syncButton);
+      } else {
+        syncButton();
+      }
+    }
+
+    applyPoster(getVariant());
+    syncButton();
+
+    if ("IntersectionObserver" in window) {
+      const promoObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            isVisible = true;
+            if (canAutoplay()) {
+              attemptPlay();
+            } else {
+              syncButton();
+            }
+          } else {
+            isVisible = false;
+            promoVideo.pause();
+            syncButton();
+          }
+        });
+      }, { threshold: 0.5 });
+      promoObserver.observe(promoVideo);
+    } else {
+      isVisible = true;
+      if (canAutoplay()) {
+        attemptPlay();
+      }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        promoVideo.pause();
+        syncButton();
+      } else if (isVisible && canAutoplay()) {
+        attemptPlay();
+      }
+    });
+
+    if (promoToggle) {
+      promoToggle.addEventListener("click", function () {
+        if (promoVideo.paused) {
+          userPaused = false;
+          attemptPlay();
+        } else {
+          userPaused = true;
+          promoVideo.pause();
+          syncButton();
+        }
+      });
+    }
+
+    window._rcvhSyncPromoMotion = function (paused) {
+      if (paused) {
+        promoVideo.pause();
+        syncButton();
+      } else if (isVisible && !userPaused && !saveData && !prefersReduced) {
+        attemptPlay();
+      }
+    };
+
+    if (mobileMq && typeof mobileMq.addEventListener === "function") {
+      mobileMq.addEventListener("change", function () {
+        const nextVariant = getVariant();
+        applyPoster(nextVariant);
+        if (promoVideo.paused && loadedVariant && loadedVariant !== nextVariant) {
+          loadedVariant = null;
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
