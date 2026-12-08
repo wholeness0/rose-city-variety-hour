@@ -1334,6 +1334,72 @@
   }
 
   /* ------------------------------------------------------------------------
+     3c. Photo Gallery Navigation Arrows
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll(".photo-scroller").forEach(function (scroller) {
+    let wrap = scroller.closest(".photo-scroller-wrap");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.className = "photo-scroller-wrap";
+      scroller.parentNode.insertBefore(wrap, scroller);
+      wrap.appendChild(scroller);
+    }
+
+    function makeArrow(dir) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "photo-nav-btn photo-nav-btn--" + dir;
+      btn.setAttribute("aria-label", dir === "next" ? "Next photos" : "Previous photos");
+      const points = dir === "next" ? "9 6 15 12 9 18" : "15 6 9 12 15 18";
+      btn.innerHTML =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="' +
+        points +
+        '"></polyline></svg>';
+      return btn;
+    }
+
+    const prevBtn = makeArrow("prev");
+    const nextBtn = makeArrow("next");
+    wrap.appendChild(prevBtn);
+    wrap.appendChild(nextBtn);
+
+    function getStep() {
+      const slide = scroller.querySelector(".photo-slide");
+      if (!slide) return 316;
+      const gap = parseFloat(window.getComputedStyle(scroller).gap) || 16;
+      return slide.getBoundingClientRect().width + gap;
+    }
+
+    function syncArrows() {
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      const canPrev = scroller.scrollLeft > 4;
+      const canNext = maxScroll > 4 && scroller.scrollLeft < maxScroll - 4;
+      prevBtn.classList.toggle("is-hidden", !canPrev);
+      prevBtn.disabled = !canPrev;
+      nextBtn.classList.toggle("is-hidden", !canNext);
+      nextBtn.disabled = !canNext;
+    }
+
+    prevBtn.addEventListener("click", function () {
+      scroller.scrollBy({
+        left: -getStep(),
+        behavior: prefersReduced ? "auto" : "smooth"
+      });
+    });
+
+    nextBtn.addEventListener("click", function () {
+      scroller.scrollBy({
+        left: getStep(),
+        behavior: prefersReduced ? "auto" : "smooth"
+      });
+    });
+
+    scroller.addEventListener("scroll", syncArrows, { passive: true });
+    window.addEventListener("resize", syncArrows, { passive: true });
+    syncArrows();
+  });
+
+  /* ------------------------------------------------------------------------
      4. Localhost-Only Live In-Browser Copy Editor + Save to GitHub + Replay
      ------------------------------------------------------------------------ */
   const isLocalHost =
