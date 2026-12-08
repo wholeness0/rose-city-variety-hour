@@ -1462,11 +1462,21 @@ body.mobile-preview-open {
 }
 
 .contact-form__status--success {
+  padding: 0.75rem 0.95rem;
+  border-radius: 7px;
+  font-weight: 600;
   color: #b8f2d0;
+  background-color: rgba(60, 179, 113, 0.14);
+  border: 1px solid rgba(184, 242, 208, 0.45);
 }
 
 .contact-form__status--error {
+  padding: 0.75rem 0.95rem;
+  border-radius: 7px;
+  font-weight: 600;
   color: var(--rose-soft);
+  background-color: rgba(232, 56, 106, 0.14);
+  border: 1px solid var(--border-rose);
 }
 
 .contact-info-block + .contact-info-block {

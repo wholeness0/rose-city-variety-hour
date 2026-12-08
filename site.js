@@ -1617,15 +1617,18 @@
       e.preventDefault();
       if (!contactForm.reportValidity()) return;
 
-      const honeyInput = contactForm.querySelector('input[name="_honey"]');
-      if (honeyInput && honeyInput.value.trim()) {
+      const botcheck = contactForm.querySelector('input[name="botcheck"]');
+      if (botcheck && botcheck.checked) {
         contactForm.reset();
-        setContactStatus("Message sent! We'll get back to you from rosecityvarietyhour@gmail.com.", "success");
+        setContactStatus(
+          "Thanks for reaching out to us! Your message has been sent and we'll reply from rosecityvarietyhour@gmail.com.",
+          "success"
+        );
         return;
       }
 
       const topicSelect = contactForm.querySelector("#contact-topic");
-      const subjectInput = contactForm.querySelector('input[name="_subject"]');
+      const subjectInput = contactForm.querySelector('input[name="subject"]');
       if (subjectInput && topicSelect && topicSelect.value) {
         subjectInput.value = "Rose City Variety Hour (" + topicSelect.value + ")";
       }
@@ -1636,24 +1639,42 @@
       }
       setContactStatus("", "");
 
+      const formData = new FormData(contactForm);
+      const payload = {};
+      formData.forEach(function (val, key) {
+        payload[key] = val;
+      });
+
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutId = controller
+        ? window.setTimeout(function () {
+            controller.abort();
+          }, 12000)
+        : null;
+
       try {
-        const res = await fetch(ajaxAction, {
+        const fetchOpts = {
           method: "POST",
-          body: new FormData(contactForm),
-          headers: { Accept: "application/json" }
-        });
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        };
+        if (controller) {
+          fetchOpts.signal = controller.signal;
+        }
+        const res = await fetch(ajaxAction, fetchOpts);
         let data = {};
         try {
           data = await res.json();
         } catch (parseErr) {}
 
-        if (res.ok && (data.success === "true" || data.success === true)) {
+        if (res.ok && data.success === true) {
           contactForm.reset();
-          setContactStatus("Message sent! We'll get back to you from rosecityvarietyhour@gmail.com.", "success");
-        } else if (data && typeof data.message === "string" && /activat/i.test(data.message)) {
           setContactStatus(
-            "Form activation pending: check rosecityvarietyhour@gmail.com for the one time FormSubmit confirmation link, or email us directly.",
-            "error"
+            "Thanks for reaching out to us! Your message has been sent and we'll reply from rosecityvarietyhour@gmail.com.",
+            "success"
           );
         } else {
           setContactStatus(
@@ -1662,11 +1683,21 @@
           );
         }
       } catch (err) {
-        setContactStatus(
-          "Network error while sending. Please email rosecityvarietyhour@gmail.com directly.",
-          "error"
-        );
+        if (err && err.name === "AbortError") {
+          setContactStatus(
+            "Sending took too long. Please try again or email rosecityvarietyhour@gmail.com directly.",
+            "error"
+          );
+        } else {
+          setContactStatus(
+            "Could not send right now. Please try again or email rosecityvarietyhour@gmail.com directly.",
+            "error"
+          );
+        }
       } finally {
+        if (timeoutId !== null) {
+          clearTimeout(timeoutId);
+        }
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = defaultSubmitLabel;

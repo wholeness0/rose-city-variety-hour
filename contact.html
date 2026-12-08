@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="site.js?v=8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="site.js?v=9" defer></script>
 </head>
 <body data-page="contact.html">
 
@@ -57,11 +57,11 @@
         <div class="vine-box" data-vine="true">
           <h2 class="sub-heading">Send a Message</h2>
           <div class="editable-copy contact-intro" data-key="contact_intro">Questions about upcoming shows, performing, volunteering, collaborations, or accessibility? Send a note below and we'll reply from rosecityvarietyhour@gmail.com.</div>
-          <form id="contact-form" class="contact-form" action="https://formsubmit.co/rosecityvarietyhour@gmail.com" method="POST" data-ajax-action="https://formsubmit.co/ajax/rosecityvarietyhour@gmail.com">
-            <input type="hidden" name="_subject" value="Rose City Variety Hour Contact Form">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-form__honey" aria-hidden="true">
+          <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-ajax-action="https://api.web3forms.com/submit">
+            <input type="hidden" name="access_key" value="8730dcaf-ead9-47fe-9b44-9f7fa80138f9">
+            <input type="hidden" name="subject" value="Rose City Variety Hour Contact Form">
+            <input type="hidden" name="from_name" value="Rose City Variety Hour Website">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="contact-form__honey" aria-hidden="true">
 
             <div class="contact-form__field">
               <label class="contact-form__label" for="contact-name">Name</label>
