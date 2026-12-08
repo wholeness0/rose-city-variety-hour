@@ -1642,7 +1642,9 @@
       const formData = new FormData(contactForm);
       const payload = {};
       formData.forEach(function (val, key) {
-        payload[key] = val;
+        if (key !== "botcheck") {
+          payload[key] = val;
+        }
       });
 
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -1656,8 +1658,7 @@
         const fetchOpts = {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
+            "Content-Type": "application/json"
           },
           body: JSON.stringify(payload)
         };
@@ -1677,8 +1678,12 @@
             "success"
           );
         } else {
+          console.error("Contact form error:", res.status, data);
+          const apiReason = data && typeof data.message === "string" && data.message.trim() ? data.message.trim() : "";
           setContactStatus(
-            "Could not send right now. Please try again or email rosecityvarietyhour@gmail.com directly.",
+            apiReason
+              ? "Could not send (" + apiReason + "). Please try again or email rosecityvarietyhour@gmail.com directly."
+              : "Could not send right now. Please try again or email rosecityvarietyhour@gmail.com directly.",
             "error"
           );
         }
@@ -1689,8 +1694,10 @@
             "error"
           );
         } else {
+          console.error("Contact form network error:", err);
+          const reason = err && err.message ? err.message : "Network blocked";
           setContactStatus(
-            "Could not send right now. Please try again or email rosecityvarietyhour@gmail.com directly.",
+            "Could not reach the email service (" + reason + "). Check browser privacy shields or email rosecityvarietyhour@gmail.com directly.",
             "error"
           );
         }
