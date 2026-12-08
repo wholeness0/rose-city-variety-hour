@@ -13,14 +13,14 @@
   <meta property="og:description" content="Portland's monthly community stage for brand-new acts you won't catch anywhere else. First-timers and veteran artists on one family-friendly bill at Alberta Abbey.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://rosecityvarietyhour.com/">
-  <script>if (location.protocol !== "file:" && /\/index\.html$/i.test(location.pathname) && history.replaceState) { history.replaceState(null, "", location.pathname.replace(/index\.html$/i, "") + location.search + location.hash); }</script>
+  <script>if (location.protocol !== "file:" && /\.html$/i.test(location.pathname) && history.replaceState) { var p = location.pathname.replace(/\/index\.html$/i, "/").replace(/\.html$/i, ""); history.replaceState(null, "", p + location.search + location.hash); }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="preload" as="image" href="assets/video/rcvh-promo-desktop-poster-v3.webp" media="(min-width: 821px)" type="image/webp">
   <link rel="preload" as="image" href="assets/video/rcvh-promo-mobile-poster-v4.webp" media="(max-width: 820px)" type="image/webp">
-  <script src="site.js?v=2" defer></script>
+  <script src="site.js?v=3" defer></script>
 </head>
 <body data-page="index.html" class="has-hero-video">
 
@@ -39,12 +39,12 @@
       <button type="button" class="nav-toggle" aria-expanded="false">Menu</button>
       <nav class="site-nav">
         <a href="./" class="active">Home</a>
-        <a href="shows.html">Shows</a>
-        <a href="about.html">About</a>
-        <a href="partners.html" hidden data-docked="nav-partners">Partners</a>
-        <a href="support.html" hidden data-docked="nav-support">Support</a>
-        <a href="contact.html" hidden data-docked="nav-contact">Contact</a>
-        <a href="get-involved.html" class="nav-cta">Perform With Us</a>
+        <a href="shows">Shows</a>
+        <a href="about">About</a>
+        <a href="partners" hidden data-docked="nav-partners">Partners</a>
+        <a href="support" hidden data-docked="nav-support">Support</a>
+        <a href="contact" hidden data-docked="nav-contact">Contact</a>
+        <a href="get-involved" class="nav-cta">Perform With Us</a>
       </nav>
     </div>
   </header>
@@ -109,10 +109,10 @@ Family Friendly</div>
           </div>
 
           <div class="btn-row">
-            <a href="shows/next-show.html" class="btn btn--primary">Next Show &amp; Tickets &rarr;</a>
+            <a href="shows/next-show" class="btn btn--primary">Next Show &amp; Tickets &rarr;</a>
             <!-- Replace href below with the specific Alberta Abbey event listing URL once posted -->
             <a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Alberta Abbey Show Details &rarr;</a>
-            <a href="get-involved.html" class="btn btn--secondary">Perform or Volunteer</a>
+            <a href="get-involved" class="btn btn--secondary">Perform or Volunteer</a>
           </div>
         </div>
 
@@ -135,7 +135,7 @@ Family Friendly</div>
           </div>
           <h3><span class="editable-copy" data-key="last_show_title">Previous Show Title &amp; Date</span></h3>
           <div class="card-actions">
-            <a href="shows/last-show.html" class="btn btn--secondary">View Recap &amp; Lineup &rarr;</a>
+            <a href="shows/last-show" class="btn btn--secondary">View Recap &amp; Lineup &rarr;</a>
           </div>
         </article>
 
@@ -146,7 +146,7 @@ Family Friendly</div>
           </div>
           <h3><span class="editable-copy" data-key="next_show_title">January 14, 2027 • 5pm-7pm</span></h3>
           <div class="card-actions">
-            <a href="shows/next-show.html" class="btn btn--primary">Lineup &amp; Tickets &rarr;</a>
+            <a href="shows/next-show" class="btn btn--primary">Lineup &amp; Tickets &rarr;</a>
           </div>
         </article>
 
@@ -157,7 +157,7 @@ Family Friendly</div>
           </div>
           <h3><span class="editable-copy" data-key="upcoming_show_title">Following Show Title &amp; Date</span></h3>
           <div class="card-actions">
-            <a href="shows/upcoming-show.html" class="btn btn--secondary">Show Details &rarr;</a>
+            <a href="shows/upcoming-show" class="btn btn--secondary">Show Details &rarr;</a>
           </div>
         </article>
       </div>
@@ -169,7 +169,7 @@ Family Friendly</div>
       <div class="vine-box" data-vine="true">
         <div class="editable-copy prose" data-key="home_about">Rose City Variety Hour is a monthly community show in Portland, Oregon. We put newcomers and veteran performers on the same stage to test fresh material and meet artists working outside their usual circles. Every kind of performing art belongs on our bill. When the show wraps, the audience can leave written notes and reactions for the performers.</div>
         <div class="btn-row">
-          <a href="about.html" class="btn btn--secondary">Read Our Mission &rarr;</a>
+          <a href="about" class="btn btn--secondary">Read Our Mission &rarr;</a>
         </div>
       </div>
     </section>
@@ -215,7 +215,7 @@ Family Friendly</div>
           >
             Apply to Perform or Volunteer &rarr;
           </a>
-          <a href="get-involved.html" class="btn btn--secondary">See Act Guidelines &amp; Crew Roles</a>
+          <a href="get-involved" class="btn btn--secondary">See Act Guidelines &amp; Crew Roles</a>
         </div>
       </div>
     </section>
@@ -238,27 +238,27 @@ Family Friendly</div>
           <h4>Explore</h4>
           <ul class="footer-links">
             <li><a href="./">Home</a></li>
-            <li><a href="shows.html">Shows &amp; Archive</a></li>
-            <li><a href="about.html">About &amp; Mission</a></li>
-            <li hidden data-docked="footer-partners"><a href="partners.html">Community Partners</a></li>
+            <li><a href="shows">Shows &amp; Archive</a></li>
+            <li><a href="about">About &amp; Mission</a></li>
+            <li hidden data-docked="footer-partners"><a href="partners">Community Partners</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Participate</h4>
           <ul class="footer-links">
-            <li><a href="get-involved.html">Performers &amp; Volunteers</a></li>
-            <li hidden data-docked="footer-donate"><a href="support.html#donate">Donate</a></li>
-            <li hidden data-docked="footer-feedback"><a href="support.html#feedback">Audience Feedback</a></li>
-            <li hidden data-docked="footer-contact"><a href="contact.html">Contact &amp; Collaborate</a></li>
+            <li><a href="get-involved">Performers &amp; Volunteers</a></li>
+            <li hidden data-docked="footer-donate"><a href="support#donate">Donate</a></li>
+            <li hidden data-docked="footer-feedback"><a href="support#feedback">Audience Feedback</a></li>
+            <li hidden data-docked="footer-contact"><a href="contact">Contact &amp; Collaborate</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Stay Connected</h4>
           <ul class="footer-links">
-            <li hidden data-docked="footer-instagram"><a href="contact.html#socials">Instagram (link TBD)</a></li>
-            <li hidden data-docked="footer-newsletter"><a href="support.html#newsletter">Email List Signup</a></li>
+            <li hidden data-docked="footer-instagram"><a href="contact#socials">Instagram (link TBD)</a></li>
+            <li hidden data-docked="footer-newsletter"><a href="support#newsletter">Email List Signup</a></li>
             <li><a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer">Venue: Alberta Abbey &rarr;</a></li>
           </ul>
         </div>

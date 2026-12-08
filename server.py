@@ -61,6 +61,23 @@ class SiteHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
         super().end_headers()
 
+    def _rewrite_clean_path(self):
+        path_only, sep, query = self.path.partition("?")
+        clean = path_only.rstrip("/")
+        if clean and not clean.lower().endswith(".html"):
+            rel = clean.lstrip("/")
+            candidate = os.path.abspath(os.path.join(BASE_DIR, rel + ".html"))
+            if os.path.commonpath([BASE_DIR, candidate]) == BASE_DIR and os.path.isfile(candidate):
+                self.path = "/" + rel + ".html" + (sep + query if sep else "")
+
+    def do_GET(self):
+        self._rewrite_clean_path()
+        super().do_GET()
+
+    def do_HEAD(self):
+        self._rewrite_clean_path()
+        super().do_HEAD()
+
     def _send_json(self, status_code, payload):
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status_code)

@@ -7,9 +7,11 @@
     window.location.protocol !== "file:" &&
     window.history &&
     typeof window.history.replaceState === "function" &&
-    /\/index\.html$/i.test(window.location.pathname)
+    /\.html$/i.test(window.location.pathname)
   ) {
-    const cleanPath = window.location.pathname.replace(/index\.html$/i, "");
+    const cleanPath = window.location.pathname
+      .replace(/\/index\.html$/i, "/")
+      .replace(/\.html$/i, "");
     window.history.replaceState(
       null,
       "",
