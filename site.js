@@ -3,6 +3,20 @@
    ========================================================================== */
 
 (function () {
+  if (
+    window.location.protocol !== "file:" &&
+    window.history &&
+    typeof window.history.replaceState === "function" &&
+    /\/index\.html$/i.test(window.location.pathname)
+  ) {
+    const cleanPath = window.location.pathname.replace(/index\.html$/i, "");
+    window.history.replaceState(
+      null,
+      "",
+      cleanPath + window.location.search + window.location.hash
+    );
+  }
+
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
