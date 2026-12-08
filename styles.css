@@ -3,6 +3,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
+
   /* Deep Dark Plum Base */
   --bg-plum-deep: #130a1c;
   --bg-plum: #190e24;
