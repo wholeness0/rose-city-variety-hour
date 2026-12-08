@@ -1632,7 +1632,7 @@
           setContactStatus("Message sent! We'll get back to you from rosecityvarietyhour@gmail.com.", "success");
         } else if (data && typeof data.message === "string" && /activat/i.test(data.message)) {
           setContactStatus(
-            "Form activation pending: check rosecityvarietyhour@gmail.com for the one-time FormSubmit confirmation link, or email us directly.",
+            "Form activation pending: check rosecityvarietyhour@gmail.com for the one time FormSubmit confirmation link, or email us directly.",
             "error"
           );
         } else {
