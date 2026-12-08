@@ -55,7 +55,8 @@
   try {
     savedPause = sessionStorage.getItem(MOTION_KEY) === "1";
   } catch (err) {}
-  let petalsPaused = prefersReduced || savedPause;
+  let manualMotionPaused = savedPause;
+  let petalsPaused = prefersReduced || manualMotionPaused;
   if (petalsPaused) {
     document.body.classList.add("reduce-motion");
   }
@@ -176,7 +177,8 @@
   }
 
   function setMotionPaused(nextPaused) {
-    petalsPaused = Boolean(nextPaused);
+    manualMotionPaused = Boolean(nextPaused);
+    petalsPaused = manualMotionPaused;
     document.body.classList.toggle("reduce-motion", petalsPaused);
     try {
       sessionStorage.setItem(MOTION_KEY, petalsPaused ? "1" : "0");
@@ -1249,7 +1251,7 @@
     }
 
     function canAutoplay() {
-      return !prefersReduced && !petalsPaused && !saveData && !userPaused;
+      return !manualMotionPaused && !saveData && !userPaused;
     }
 
     function getExpectedSrc(variant) {
@@ -1486,7 +1488,7 @@
       if (paused) {
         promoVideo.pause();
         syncButton();
-      } else if (isVisible && !userPaused && !saveData && !prefersReduced) {
+      } else if (isVisible && !userPaused && !saveData) {
         attemptPlay();
       }
     };
@@ -1627,7 +1629,7 @@
         previewModal = null;
         document.body.classList.remove("mobile-preview-open");
         document.removeEventListener("keydown", onPreviewKey);
-        if (typeof window._rcvhSyncPromoMotion === "function" && !petalsPaused) {
+        if (typeof window._rcvhSyncPromoMotion === "function" && !manualMotionPaused) {
           window._rcvhSyncPromoMotion(false);
         }
       }
