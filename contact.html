@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
-  <title>Contact & Collaborate — Rose City Variety Hour</title>
-  <meta name="description" content="Contact Rose City Variety Hour for collaborations, venue questions at Alberta Abbey, and social links.">
+  <title>Contact — Rose City Variety Hour</title>
+  <meta name="description" content="Contact Rose City Variety Hour at rosecityvarietyhour@gmail.com for questions, collaborations, press, or Alberta Abbey venue info.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rose City Variety Hour">
-  <meta property="og:title" content="Contact & Collaborate — Rose City Variety Hour">
-  <meta property="og:description" content="Contact Rose City Variety Hour for collaborations, venue questions at Alberta Abbey, and social links.">
+  <meta property="og:title" content="Contact — Rose City Variety Hour">
+  <meta property="og:description" content="Contact Rose City Variety Hour at rosecityvarietyhour@gmail.com for questions, collaborations, press, or Alberta Abbey venue info.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://rosecityvarietyhour.com/contact">
   <script>if (location.protocol !== "file:" && /\.html$/i.test(location.pathname) && history.replaceState) { var p = location.pathname.replace(/\/index\.html$/i, "/").replace(/\.html$/i, ""); history.replaceState(null, "", p + location.search + location.hash); }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="site.js?v=7" defer></script>
 </head>
 <body data-page="contact.html">
 
@@ -39,7 +39,7 @@
         <a href="about">About</a>
         <a href="partners" hidden data-docked="nav-partners">Partners</a>
         <a href="support" hidden data-docked="nav-support">Support</a>
-        <a href="contact" class="active" hidden data-docked="nav-contact">Contact</a>
+        <a href="contact" class="active">Contact</a>
         <a href="get-involved" class="nav-cta">Perform With Us</a>
       </nav>
     </div>
@@ -48,26 +48,71 @@
   <main class="container">
 
     <section class="page-hero">
-      <span class="eyebrow">Reach Out &bull; Collaborate</span>
-      <h1>Contact <span class="accent-word">&amp; Socials</span></h1>
+      <span class="eyebrow">Reach Out &bull; Portland, OR</span>
+      <h1>Contact <span class="accent-word">Us</span></h1>
     </section>
 
     <section class="section">
-      <div class="grid-2">
-        <!-- DOCKED: General Inquiries (remove `hidden` once email/contact form is ready) -->
-        <div class="vine-box vine-box--tall" data-vine="true" hidden data-docked="contact-inquiries">
-          <h2 class="sub-heading">General Inquiries &amp; Collaborations</h2>
-          <div class="editable-copy" data-key="contact_info">Email: (TBD)
-Collaborations, press, venue questions, or co-production ideas.</div>
-          <span class="box-note">Add organizer email or contact form embed here</span>
+      <div class="contact-grid">
+        <div class="vine-box" data-vine="true">
+          <h2 class="sub-heading">Send a Message</h2>
+          <div class="editable-copy contact-intro" data-key="contact_intro">Questions about upcoming shows, performing, volunteering, collaborations, or accessibility? Send a note below and we'll reply from rosecityvarietyhour@gmail.com.</div>
+          <form id="contact-form" class="contact-form" action="https://formsubmit.co/rosecityvarietyhour@gmail.com" method="POST" data-ajax-action="https://formsubmit.co/ajax/rosecityvarietyhour@gmail.com">
+            <input type="hidden" name="_subject" value="Rose City Variety Hour Contact Form">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-form__honey" aria-hidden="true">
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-name">Name</label>
+              <input type="text" id="contact-name" name="name" class="contact-form__input" required autocomplete="name" placeholder="Your name">
+            </div>
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-email">Your Email</label>
+              <input type="email" id="contact-email" name="email" class="contact-form__input" required autocomplete="email" placeholder="you@example.com">
+            </div>
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-topic">Topic</label>
+              <select id="contact-topic" name="topic" class="contact-form__select">
+                <option value="General Question">General Question</option>
+                <option value="Performing / Submitting an Act">Performing / Submitting an Act</option>
+                <option value="Volunteering / Crew">Volunteering / Crew</option>
+                <option value="Collaboration / Press">Collaboration / Press</option>
+                <option value="Venue / Accessibility">Venue / Accessibility</option>
+              </select>
+            </div>
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="5" class="contact-form__textarea" required placeholder="How can we help?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary contact-form__submit">Send Message &rarr;</button>
+            <p id="contact-status" class="contact-form__status" role="status" aria-live="polite"></p>
+          </form>
         </div>
 
-        <div class="vine-box vine-box--tall" data-vine="true">
-          <h2 class="sub-heading">Venue</h2>
-          <div class="editable-copy" data-key="contact_venue">Alberta Abbey
+        <div class="vine-box" data-vine="true">
+          <h2 class="sub-heading">Direct Email &amp; Venue</h2>
+          <div class="contact-info-block">
+            <p style="color: var(--text-secondary);">Email us anytime at<br><a class="inline-link" href="mailto:rosecityvarietyhour@gmail.com">rosecityvarietyhour@gmail.com</a></p>
+          </div>
+
+          <div class="contact-info-block">
+            <p style="color: var(--text-secondary);">Ready to apply for a stage slot or join our volunteer crew?</p>
+            <div class="btn-row" style="margin-top: 0.75rem;">
+              <a href="get-involved" class="btn btn--secondary">Perform or Volunteer &rarr;</a>
+            </div>
+          </div>
+
+          <div class="contact-info-block">
+            <div class="editable-copy" data-key="contact_venue">Alberta Abbey
 126 NE Alberta St, Portland, OR 97211</div>
-          <div class="btn-row">
-            <a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Alberta Abbey Website &rarr;</a>
+            <div class="btn-row" style="margin-top: 0.75rem;">
+              <a href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Alberta Abbey Website &rarr;</a>
+            </div>
           </div>
         </div>
       </div>
@@ -109,7 +154,7 @@ Collaborations, press, venue questions, or co-production ideas.</div>
             <li><a href="get-involved">Performers &amp; Volunteers</a></li>
             <li hidden data-docked="footer-donate"><a href="support#donate">Donate</a></li>
             <li hidden data-docked="footer-feedback"><a href="support#feedback">Audience Feedback</a></li>
-            <li hidden data-docked="footer-contact"><a href="contact">Contact &amp; Collaborate</a></li>
+            <li><a href="contact">Contact</a></li>
           </ul>
         </div>
         <div class="footer-col">

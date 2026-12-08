@@ -1575,6 +1575,87 @@
   });
 
   /* ------------------------------------------------------------------------
+     3d. Contact Form AJAX Submission
+     ------------------------------------------------------------------------ */
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    const contactStatus = document.getElementById("contact-status");
+    const submitBtn = contactForm.querySelector(".contact-form__submit");
+    const defaultSubmitLabel = submitBtn ? submitBtn.innerHTML : "Send Message &rarr;";
+    const ajaxAction = contactForm.getAttribute("data-ajax-action") || contactForm.action;
+
+    function setContactStatus(text, variant) {
+      if (!contactStatus) return;
+      contactStatus.textContent = text;
+      contactStatus.classList.remove("contact-form__status--success", "contact-form__status--error");
+      if (variant) {
+        contactStatus.classList.add("contact-form__status--" + variant);
+      }
+    }
+
+    contactForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!contactForm.reportValidity()) return;
+
+      const honeyInput = contactForm.querySelector('input[name="_honey"]');
+      if (honeyInput && honeyInput.value.trim()) {
+        contactForm.reset();
+        setContactStatus("Message sent! We'll get back to you from rosecityvarietyhour@gmail.com.", "success");
+        return;
+      }
+
+      const topicSelect = contactForm.querySelector("#contact-topic");
+      const subjectInput = contactForm.querySelector('input[name="_subject"]');
+      if (subjectInput && topicSelect && topicSelect.value) {
+        subjectInput.value = "Rose City Variety Hour (" + topicSelect.value + ")";
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+      setContactStatus("", "");
+
+      try {
+        const res = await fetch(ajaxAction, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" }
+        });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (parseErr) {}
+
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          contactForm.reset();
+          setContactStatus("Message sent! We'll get back to you from rosecityvarietyhour@gmail.com.", "success");
+        } else if (data && typeof data.message === "string" && /activat/i.test(data.message)) {
+          setContactStatus(
+            "Form activation pending: check rosecityvarietyhour@gmail.com for the one-time FormSubmit confirmation link, or email us directly.",
+            "error"
+          );
+        } else {
+          setContactStatus(
+            "Could not send right now. Please try again or email rosecityvarietyhour@gmail.com directly.",
+            "error"
+          );
+        }
+      } catch (err) {
+        setContactStatus(
+          "Network error while sending. Please email rosecityvarietyhour@gmail.com directly.",
+          "error"
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = defaultSubmitLabel;
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      4. Localhost-Only Live In-Browser Copy Editor + Save to GitHub + Replay
      ------------------------------------------------------------------------ */
   const isLocalHost =
