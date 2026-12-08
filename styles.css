@@ -327,15 +327,31 @@ body.has-hero-video .site-header.is-menu-open {
 
 @media (max-width: 820px) {
   .hero-cinema__stage {
-    width: min(100%, calc(72svh * 9 / 16));
+    width: min(100%, calc(62svh * 9 / 16));
     aspect-ratio: 9 / 16;
   }
 
   .hero-cinema__inner {
     flex-direction: column;
     align-items: flex-start;
-    padding-top: 1.15rem;
-    padding-bottom: 1.5rem;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-cinema__copy .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-cinema__copy .eyebrow::before {
+    width: 16px;
+  }
+
+  .hero-cinema__copy h1 {
+    font-size: clamp(1.85rem, 8.2vw, 2.4rem);
   }
 
   .hero-cinema__scroll {
