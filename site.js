@@ -1407,10 +1407,14 @@
     window.location.hostname === "127.0.0.1" ||
     window.location.protocol === "file:";
 
+  const isMobilePreviewFrame =
+    window.self !== window.top &&
+    window.location.search.indexOf("preview=mobile") !== -1;
+
   const fields = document.querySelectorAll(".editable-copy[data-key]");
   const editorBar = document.getElementById("editor-bar");
 
-  if (!isLocalHost) {
+  if (!isLocalHost || isMobilePreviewFrame) {
     fields.forEach(function (el) {
       el.setAttribute("contenteditable", "false");
     });
@@ -1433,6 +1437,93 @@
         }
       });
       editorBar.appendChild(replayBtn);
+    }
+
+    if (!document.getElementById("mobile-preview-btn")) {
+      const mobileBtn = document.createElement("button");
+      mobileBtn.type = "button";
+      mobileBtn.id = "mobile-preview-btn";
+      mobileBtn.className = "editor-btn";
+      mobileBtn.textContent = "Mobile view";
+
+      let previewModal = null;
+
+      function closeMobilePreview() {
+        if (!previewModal) return;
+        previewModal.remove();
+        previewModal = null;
+        document.body.classList.remove("mobile-preview-open");
+        document.removeEventListener("keydown", onPreviewKey);
+        if (typeof window._rcvhSyncPromoMotion === "function" && !petalsPaused) {
+          window._rcvhSyncPromoMotion(false);
+        }
+      }
+
+      function onPreviewKey(e) {
+        if (e.key === "Escape") closeMobilePreview();
+      }
+
+      function openMobilePreview() {
+        if (previewModal) return;
+        if (typeof window._rcvhSyncPromoMotion === "function") {
+          window._rcvhSyncPromoMotion(true);
+        }
+
+        const url = new URL(window.location.href);
+        url.searchParams.set("preview", "mobile");
+
+        const modal = document.createElement("div");
+        modal.className = "mobile-preview-modal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-label", "Mobile viewport preview");
+        modal.innerHTML =
+          '<div class="mobile-preview-bar">' +
+          '<span class="mobile-preview-title">Mobile Preview</span>' +
+          '<div class="mobile-preview-sizes" role="group" aria-label="Viewport size">' +
+          '<button type="button" class="editor-btn is-active" data-w="390" data-h="844">Phone (390px)</button>' +
+          '<button type="button" class="editor-btn" data-w="360" data-h="780">Small (360px)</button>' +
+          '<button type="button" class="editor-btn" data-w="768" data-h="1024">Tablet (768px)</button>' +
+          '</div>' +
+          '<button type="button" class="editor-btn editor-btn--github" data-close>Close</button>' +
+          '</div>' +
+          '<div class="mobile-preview-device">' +
+          '<iframe class="mobile-preview-frame" title="Mobile site preview"></iframe>' +
+          '</div>';
+
+        const device = modal.querySelector(".mobile-preview-device");
+        const frame = modal.querySelector(".mobile-preview-frame");
+        frame.src = url.toString();
+
+        function setSize(w, h) {
+          device.style.setProperty("--preview-w", w + "px");
+          device.style.setProperty("--preview-h", h + "px");
+        }
+        setSize(390, 844);
+
+        modal.querySelectorAll(".mobile-preview-sizes button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            modal.querySelectorAll(".mobile-preview-sizes button").forEach(function (b) {
+              b.classList.remove("is-active");
+            });
+            btn.classList.add("is-active");
+            setSize(btn.getAttribute("data-w"), btn.getAttribute("data-h"));
+          });
+        });
+
+        modal.querySelector("[data-close]").addEventListener("click", closeMobilePreview);
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeMobilePreview();
+        });
+
+        document.body.appendChild(modal);
+        document.body.classList.add("mobile-preview-open");
+        document.addEventListener("keydown", onPreviewKey);
+        previewModal = modal;
+      }
+
+      mobileBtn.addEventListener("click", openMobilePreview);
+      editorBar.appendChild(mobileBtn);
     }
   }
 
