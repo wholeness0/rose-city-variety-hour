@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script src="site.js?v=8" defer></script>
 </head>
 <body data-page="shows.html">
@@ -51,14 +51,14 @@
       <span class="eyebrow">Calendar &amp; Show Info</span>
       <h1>Monthly <span class="accent-word">Shows</span></h1>
       <div class="vine-box" data-vine="true">
-        <div class="editable-copy" data-key="shows_intro">Details, tickets, and venue info for our upcoming night at Alberta Abbey in Portland.</div>
+        <div class="editable-copy" data-key="shows_intro">Details, tickets, and venue info for our upcoming 2027 shows at Alberta Abbey in Portland.</div>
       </div>
     </section>
 
-    <!-- Shows Strip (remove grid-3--single and `hidden` on Last Show / Coming Soon when ready) -->
+    <!-- Shows Strip (remove `hidden` on Last Show when ready) -->
     <section class="section">
-      <h2 class="section-heading">Up Next</h2>
-      <div class="grid-3 grid-3--single">
+      <h2 class="section-heading">Upcoming Shows</h2>
+      <div class="grid-2">
         <article class="vine-box show-card" data-vine="true" hidden data-docked="shows-last-show">
           <span class="show-badge">Last Show</span>
           <div class="media-frame media-frame--flyer">
@@ -79,24 +79,53 @@ Lineup recap, photos, and highlight clip.</div>
           </div>
           <h3><span class="editable-copy" data-key="card_next_title">January 14, 2027</span></h3>
           <div class="editable-copy" data-key="card_next_meta">5pm to 7pm &bull; Alberta Abbey
-Pricing TBD &bull; Family Friendly</div>
+GA $20 online / $25 door &bull; Kids/Students/Seniors $15 / $20</div>
           <div class="card-actions">
             <a href="shows/next-show" class="btn btn--primary">Show Details &amp; Tickets &rarr;</a>
           </div>
         </article>
 
-        <article class="vine-box show-card" data-vine="true" hidden data-docked="shows-upcoming-show">
+        <article class="vine-box show-card" data-vine="true">
           <span class="show-badge">Coming Soon</span>
           <div class="media-frame media-frame--flyer">
             <span class="media-label">Upcoming Show Flyer</span>
           </div>
-          <h3><span class="editable-copy" data-key="card_upcoming_title">Show After Next</span></h3>
-          <div class="editable-copy" data-key="card_upcoming_meta">Future monthly date &bull; Theme TBD
-Performer applications open.</div>
+          <h3><span class="editable-copy" data-key="card_upcoming_title">February 4, 2027</span></h3>
+          <div class="editable-copy" data-key="card_upcoming_meta">Alberta Abbey &bull; Family Friendly
+GA $20 online / $25 door &bull; Performer applications open</div>
           <div class="card-actions">
             <a href="shows/upcoming-show" class="btn btn--secondary">Open Show Page &rarr;</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- More 2027 Dates -->
+    <section class="section">
+      <h2 class="section-heading">More 2027 Show Dates</h2>
+      <div class="vine-box" data-vine="true">
+        <div class="upcoming-dates-grid">
+          <div class="upcoming-date-item">
+            <span class="upcoming-date-item__date">April 8, 2027</span>
+            <span class="upcoming-date-item__venue">Alberta Abbey</span>
+          </div>
+          <div class="upcoming-date-item">
+            <span class="upcoming-date-item__date">May 27, 2027</span>
+            <span class="upcoming-date-item__venue">Alberta Abbey</span>
+          </div>
+          <div class="upcoming-date-item">
+            <span class="upcoming-date-item__date">June 10, 2027</span>
+            <span class="upcoming-date-item__venue">Alberta Abbey</span>
+          </div>
+          <div class="upcoming-date-item">
+            <span class="upcoming-date-item__date">July 8, 2027</span>
+            <span class="upcoming-date-item__venue">Alberta Abbey</span>
+          </div>
+        </div>
+        <div class="editable-copy" data-key="future_dates_note">All shows are family friendly at Alberta Abbey. Performer and volunteer applications are open for upcoming 2027 dates.</div>
+        <div class="btn-row">
+          <a href="get-involved" class="btn btn--secondary">Apply to Perform or Volunteer &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -115,7 +144,9 @@ Performer applications open.</div>
 
         <div class="vine-box" data-vine="true">
           <h3 class="sub-heading">Tickets</h3>
-          <div class="editable-copy" data-key="ticket_details">Ticket pricing and purchase link (TBD with venue).</div>
+          <div class="editable-copy" data-key="ticket_details">General Admission: $20 online / $25 door
+Children / Students / Seniors: $15 online / $20 door
+All shows are family friendly. Online ticket link coming soon.</div>
           <div class="btn-row">
             <a href="shows/next-show" class="btn btn--primary">Next Show Tickets &rarr;</a>
           </div>

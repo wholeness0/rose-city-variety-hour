@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
   <link rel="preload" as="image" href="assets/video/rcvh-promo-desktop-poster-v3.webp" media="(min-width: 821px)" type="image/webp">
   <link rel="preload" as="image" href="assets/video/rcvh-promo-mobile-poster-v4.webp" media="(max-width: 820px)" type="image/webp">
   <script src="site.js?v=8" defer></script>
@@ -92,7 +92,7 @@
 
       <div class="hero-grid">
         <div>
-          <div class="grid-3">
+          <div class="hero-logistics-grid">
             <div class="vine-box">
               <div class="editable-copy" data-key="next_date">January 14, 2027
 5pm to 7pm</div>
@@ -104,8 +104,9 @@
               <!-- Replace href below with the specific Alberta Abbey event details URL once live -->
               <span class="box-note"><a class="inline-link" href="https://www.albertaabbey.org/" target="_blank" rel="noopener noreferrer">Alberta Abbey show details (link TBD) &rarr;</a></span>
             </div>
-            <div class="vine-box">
-              <div class="editable-copy" data-key="tickets">Ticket Pricing (TBD with venue)
+            <div class="vine-box hero-logistics-grid__full">
+              <div class="editable-copy" data-key="tickets">General Admission: $20 online / $25 door
+Children / Students / Seniors: $15 online / $20 door
 Family Friendly</div>
               <span class="box-note">Pricing &amp; age policy</span>
             </div>
@@ -127,10 +128,10 @@ Family Friendly</div>
       </div>
     </section>
 
-    <!-- Shows Strip (remove grid-3--single and `hidden` on Last Show / Coming Soon when ready) -->
+    <!-- Shows Strip (remove `hidden` on Last Show when ready) -->
     <section class="section">
-      <h2 class="section-heading">Up Next</h2>
-      <div class="grid-3 grid-3--single">
+      <h2 class="section-heading">Upcoming Shows</h2>
+      <div class="grid-2">
         <article class="vine-box show-card" data-vine="true" hidden data-docked="home-last-show">
           <span class="show-badge">Last Show</span>
           <div class="media-frame media-frame--photo">
@@ -153,12 +154,12 @@ Family Friendly</div>
           </div>
         </article>
 
-        <article class="vine-box show-card" data-vine="true" hidden data-docked="home-upcoming-show">
+        <article class="vine-box show-card" data-vine="true">
           <span class="show-badge">Coming Soon</span>
           <div class="media-frame media-frame--photo">
             <span class="media-label">Flyer / Photo</span>
           </div>
-          <h3><span class="editable-copy" data-key="upcoming_show_title">Following Show Title &amp; Date</span></h3>
+          <h3><span class="editable-copy" data-key="upcoming_show_title">February 4, 2027</span></h3>
           <div class="card-actions">
             <a href="shows/upcoming-show" class="btn btn--secondary">Show Details &rarr;</a>
           </div>
