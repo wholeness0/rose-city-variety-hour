@@ -1207,7 +1207,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3b. Responsive Silent Promo Video (Desktop 16:9 / Mobile 4:5)
+     3b. Responsive Silent Promo Video (Desktop 16:9 / Mobile 9:16)
      ------------------------------------------------------------------------ */
   const promoVideo = document.querySelector("video[data-promo]");
   if (promoVideo) {
@@ -1219,6 +1219,8 @@
     let loadedVariant = null;
     let userPaused = false;
     let isVisible = false;
+    let playInFlight = false;
+    let currentFallbackH264 = "";
 
     function getVariant() {
       return mobileMq && mobileMq.matches ? "mobile" : "desktop";
@@ -1231,24 +1233,53 @@
       }
     }
 
-    function loadVariant(variant) {
+    function canAutoplay() {
+      return !prefersReduced && !petalsPaused && !saveData && !userPaused;
+    }
+
+    function ensureInlineMutedProps(allowAutoplay) {
+      promoVideo.muted = true;
+      promoVideo.defaultMuted = true;
+      promoVideo.playsInline = true;
+      promoVideo.loop = true;
+      promoVideo.setAttribute("muted", "");
+      promoVideo.setAttribute("playsinline", "");
+      promoVideo.setAttribute("webkit-playsinline", "");
+      promoVideo.autoplay = Boolean(allowAutoplay);
+      if (allowAutoplay) {
+        promoVideo.setAttribute("autoplay", "");
+      } else {
+        promoVideo.removeAttribute("autoplay");
+      }
+    }
+
+    function pickSource(variant, forceH264) {
+      const av1Src = variant === "mobile" ? promoVideo.dataset.mobileAv1 : promoVideo.dataset.desktopAv1;
+      const h264Src = variant === "mobile" ? promoVideo.dataset.mobileH264 : promoVideo.dataset.desktopH264;
+      const av1Codec = variant === "mobile" ? 'video/mp4; codecs="av01.0.05M.08"' : 'video/mp4; codecs="av01.0.08M.08"';
+
+      if (!forceH264 && av1Src && typeof promoVideo.canPlayType === "function" && promoVideo.canPlayType(av1Codec) === "probably") {
+        return {
+          src: av1Src,
+          fallbackH264: h264Src || ""
+        };
+      }
+      return {
+        src: h264Src || av1Src || "",
+        fallbackH264: ""
+      };
+    }
+
+    function loadVariant(variant, forceH264) {
+      ensureInlineMutedProps(canAutoplay());
       while (promoVideo.firstChild) {
         promoVideo.removeChild(promoVideo.firstChild);
       }
-      const av1Src = variant === "mobile" ? promoVideo.dataset.mobileAv1 : promoVideo.dataset.desktopAv1;
-      const h264Src = variant === "mobile" ? promoVideo.dataset.mobileH264 : promoVideo.dataset.desktopH264;
-
-      if (av1Src) {
-        const s1 = document.createElement("source");
-        s1.src = av1Src;
-        s1.type = 'video/mp4; codecs="av01.0.04M.08"';
-        promoVideo.appendChild(s1);
-      }
-      if (h264Src) {
-        const s2 = document.createElement("source");
-        s2.src = h264Src;
-        s2.type = "video/mp4";
-        promoVideo.appendChild(s2);
+      const picked = pickSource(variant, forceH264);
+      currentFallbackH264 = picked.fallbackH264;
+      promoVideo.preload = "auto";
+      if (picked.src) {
+        promoVideo.src = picked.src;
       }
       promoVideo.load();
       loadedVariant = variant;
@@ -1262,25 +1293,109 @@
       promoToggle.setAttribute("aria-label", paused ? "Play promo video" : "Pause promo video");
     }
 
-    function canAutoplay() {
-      return !prefersReduced && !petalsPaused && !saveData && !userPaused;
-    }
-
     function attemptPlay() {
+      ensureInlineMutedProps(canAutoplay());
       const variant = getVariant();
       if (loadedVariant !== variant) {
-        loadVariant(variant);
+        loadVariant(variant, false);
       }
-      const p = promoVideo.play();
+      if (playInFlight || !promoVideo.paused) {
+        syncButton();
+        return;
+      }
+      playInFlight = true;
+      let p;
+      try {
+        p = promoVideo.play();
+      } catch (err) {
+        playInFlight = false;
+        syncButton();
+        return;
+      }
       if (p && typeof p.then === "function") {
-        p.then(syncButton).catch(syncButton);
+        p.then(function () {
+          playInFlight = false;
+          syncButton();
+        }).catch(function () {
+          playInFlight = false;
+          syncButton();
+        });
       } else {
+        playInFlight = false;
         syncButton();
       }
     }
 
+    function onFirstGestureUnlock() {
+      if (promoVideo.paused && isVisible && canAutoplay()) {
+        attemptPlay();
+      }
+    }
+
+    const unlockEvents = ["touchstart", "pointerdown", "click", "keydown"];
+    function removeGestureUnlockListeners() {
+      unlockEvents.forEach(function (evt) {
+        document.removeEventListener(evt, onFirstGestureUnlock);
+      });
+    }
+
+    unlockEvents.forEach(function (evt) {
+      document.addEventListener(evt, onFirstGestureUnlock, { passive: true });
+    });
+
+    promoVideo.addEventListener("loadedmetadata", function () {
+      if (promoVideo.paused && isVisible && canAutoplay()) {
+        attemptPlay();
+      }
+    });
+
+    promoVideo.addEventListener("canplay", function () {
+      if (promoVideo.paused && isVisible && canAutoplay()) {
+        attemptPlay();
+      }
+    });
+
+    promoVideo.addEventListener("error", function () {
+      if (currentFallbackH264) {
+        const fallbackSrc = currentFallbackH264;
+        currentFallbackH264 = "";
+        ensureInlineMutedProps(canAutoplay());
+        promoVideo.src = fallbackSrc;
+        promoVideo.load();
+        if (isVisible && canAutoplay()) {
+          attemptPlay();
+        }
+      }
+    });
+
+    promoVideo.addEventListener("playing", function () {
+      removeGestureUnlockListeners();
+      syncButton();
+    });
+
+    promoVideo.addEventListener("pause", function () {
+      syncButton();
+    });
+
+    promoVideo.addEventListener("click", function () {
+      if (promoVideo.paused) {
+        userPaused = false;
+        isVisible = true;
+        attemptPlay();
+      }
+    });
+
     applyPoster(getVariant());
+    ensureInlineMutedProps(canAutoplay());
     syncButton();
+
+    const initialRect = promoVideo.getBoundingClientRect();
+    if (initialRect.bottom > 0 && initialRect.top < (window.innerHeight || document.documentElement.clientHeight)) {
+      isVisible = true;
+      if (canAutoplay()) {
+        attemptPlay();
+      }
+    }
 
     if ("IntersectionObserver" in window) {
       const promoObserver = new IntersectionObserver(function (entries) {
@@ -1298,7 +1413,7 @@
             syncButton();
           }
         });
-      }, { threshold: 0.5 });
+      }, { threshold: 0.15 });
       promoObserver.observe(promoVideo);
     } else {
       isVisible = true;
@@ -1342,8 +1457,12 @@
       mobileMq.addEventListener("change", function () {
         const nextVariant = getVariant();
         applyPoster(nextVariant);
-        if (promoVideo.paused && loadedVariant && loadedVariant !== nextVariant) {
+        if (loadedVariant && loadedVariant !== nextVariant) {
+          const shouldResume = !promoVideo.paused || (isVisible && canAutoplay());
           loadedVariant = null;
+          if (shouldResume) {
+            attemptPlay();
+          }
         }
       });
     }
