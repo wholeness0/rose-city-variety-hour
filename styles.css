@@ -941,6 +941,12 @@ body.hide-hints .box-note {
   width: 100%;
 }
 
+.media-frame--flyer-tall {
+  aspect-ratio: 662 / 1024;
+  max-width: 310px;
+  margin-inline: auto;
+}
+
 .media-frame--photo {
   aspect-ratio: 4 / 3;
 }
